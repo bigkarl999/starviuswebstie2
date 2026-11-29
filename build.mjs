@@ -5,6 +5,8 @@ import { dirname, join } from 'node:path';
 import { site, services, servicePath, retailPath, projects, projectPath, towns, townPath, faqs, retail } from './src/data.mjs';
 import { render, faqSchema } from './src/layout.mjs';
 import * as P from './src/pages.mjs';
+import { audiences, audiencePath, audienceHub, packages } from './src/audiences.mjs';
+import { guides, guidePath } from './src/guides.mjs';
 
 const OUT = 'dist';
 const today = new Date().toISOString().slice(0, 10);
@@ -16,7 +18,7 @@ const svcSchema = (name, path, desc) => ({
 });
 
 const pages = [
-  { path: '/', priority: '1.0', title: 'Starvius | Business Technology & Digital Systems Consultancy UK', description: 'Starvius builds websites, POS & stock systems, workflow automation and AI integration for UK small businesses. Founder-led in South Yorkshire. Free consultation.', body: P.home(), schema: [faqSchema(faqs)] },
+  { path: '/', priority: '1.0', title: 'Starvius | Websites & Business Systems for UK Small Businesses', description: 'Websites, portfolios, booking systems, POS & stock, automation and AI for UK small businesses and freelancers. Founder-led in South Yorkshire. Free consultation.', body: P.home(), schema: [faqSchema(faqs)] },
   { path: '/services', priority: '0.9', title: 'Services: Websites, POS, Automation & SEO', description: 'Digital infrastructure, business systems, automation & AI, online visibility and ongoing support for UK SMEs. One connected ecosystem, built by Starvius.', kind: 'CollectionPage', trail: [['Services']], body: P.servicesIndex(), schema: [faqSchema(faqs.slice(0, 4))] },
   ...services.map((s) => ({
     path: servicePath(s), priority: '0.9', title: s.seoTitle, description: s.seoDesc, trail: [['Services', '/services'], [s.name]],
@@ -28,6 +30,20 @@ const pages = [
   { path: '/about-us', priority: '0.8', title: 'About Starvius — Founder-Led Tech Consultancy', description: 'Meet Starvius and founder Jaan Nelson: an engineering-led, systems-first consultancy helping UK SMEs modernise with connected digital systems.', kind: 'AboutPage', trail: [['About']], body: P.about() },
   { path: '/contact', priority: '0.8', title: 'Contact Starvius — Book Your Free Consultation', description: 'Tell us about your business and what’s slowing you down. Email hello@starvius.co.uk or call +44 7747 121169. We reply within 24 hours.', kind: 'ContactPage', trail: [['Contact']], body: P.contact() },
   ...towns.map((t) => ({ path: townPath(t), priority: '0.8', title: t.seoTitle, description: t.seoDesc, trail: [[t.name]], body: P.townPage(t), schema: [faqSchema(P.townFaqs(t))] })),
+  { path: audienceHub.path, priority: '0.9', title: audienceHub.seoTitle, description: audienceHub.seoDesc, kind: 'CollectionPage', trail: [['Who we help']], body: P.audiencesHubPage(),
+    schema: [{ '@type': 'ItemList', name: 'Websites for freelancers & the self-employed', itemListElement: audiences.map((a, i) => ({ '@type': 'ListItem', position: i + 1, name: a.name, url: site.origin + audiencePath(a) })) }] },
+  ...audiences.map((a) => ({
+    path: audiencePath(a), priority: '0.8', title: a.seoTitle, description: a.seoDesc, trail: [['Who we help', audienceHub.path], [a.name]], body: P.audiencePage(a),
+    schema: [{ ...svcSchema('Websites for ' + a.name.toLowerCase(), audiencePath(a), a.seoDesc), audience: { '@type': 'BusinessAudience', name: a.name } }, faqSchema(P.audienceFaqs(a))],
+  })),
+  { path: '/packages', priority: '0.8', title: 'Website & Systems Packages — Fixed Quotes', description: 'Launch, Professional and Growth packages for freelancers, sole traders and small businesses. Fixed written quotes, no long contracts, free first consultation.', trail: [['Packages']], body: P.packagesPage(),
+    schema: [{ '@type': 'OfferCatalog', name: 'Starvius packages', itemListElement: packages.map((k) => ({ '@type': 'Offer', name: k.name, description: k.blurb, seller: { '@id': site.origin + '/#organization' } })) }] },
+  { path: '/guides', priority: '0.7', title: 'Guides for Freelancers & Small Businesses', description: 'Plain-English guides on website costs, portfolios, electronic press kits, Google Business Profile and winning more clients — for UK freelancers and small businesses.', kind: 'CollectionPage', trail: [['Guides']], body: P.guidesIndex() },
+  ...guides.map((g) => ({
+    path: guidePath(g), priority: '0.7', title: g.seoTitle, description: g.desc, trail: [['Guides', '/guides'], [g.category]], body: P.guidePage(g), ogType: 'article',
+    schema: [{ '@type': 'Article', headline: g.title, description: g.desc, datePublished: g.date, dateModified: g.date, author: { '@type': 'Person', name: 'Jaan Nelson', url: site.origin + '/about-us' }, publisher: { '@id': site.origin + '/#organization' }, mainEntityOfPage: site.origin + guidePath(g), image: site.origin + '/img/og-default.png', inLanguage: 'en-GB' }],
+  })),
+  { path: '/south-yorkshire', priority: '0.8', title: 'Business Technology & Websites in South Yorkshire', description: 'Websites, POS & stock systems, automation and local SEO for businesses and freelancers in Doncaster, Rotherham, Sheffield and Barnsley. Founder-led, free consultation.', trail: [['South Yorkshire']], body: P.regionHub() },
   { path: '/privacy-policy', priority: '0.3', title: 'Privacy Policy', description: 'How Starvius collects, uses and protects your personal and business data, and your rights under UK GDPR.', trail: [['Privacy policy']], body: P.legal('privacy') },
   { path: '/terms-of-service', priority: '0.3', title: 'Terms of Service', description: 'The terms for Starvius business technology consultancy, implementation and support services.', trail: [['Terms of service']], body: P.legal('terms') },
 ];
@@ -51,6 +67,7 @@ await writeFile(join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?
 ${pages.map((p) => `  <url><loc>${site.origin}${p.path === '/' ? '/' : p.path}</loc><lastmod>${today}</lastmod><priority>${p.priority}</priority></url>`).join('\n')}
 </urlset>
 `);
+await writeFile(join(OUT, 'llms.txt'), `# Starvius\n\n> Starvius is a founder-led UK business technology & digital systems consultancy based in South Yorkshire (Doncaster, Rotherham, Sheffield, Barnsley), working UK-wide. It builds websites, online shops, booking systems, POS & stock systems, workflow automation, AI integration and local SEO for small businesses, freelancers and community organisations. Founder: Jaan Nelson. Contact: ${site.email}, ${site.phone}. Free first consultation; fixed written quotes; no long contracts.\n\n## Services\n${services.map((s) => `- [${s.name}](${site.origin}${servicePath(s)}): ${s.summary}`).join('\n')}\n- [Retail & grocery POS](${site.origin}${retailPath}): POS, stock control and click & collect for UK shops.\n\n## Who we help\n${audiences.map((a) => `- [Websites for ${a.name.toLowerCase()}](${site.origin}${audiencePath(a)}): ${a.seoDesc}`).join('\n')}\n\n## Guides\n${guides.map((g) => `- [${g.title}](${site.origin}${guidePath(g)}): ${g.desc}`).join('\n')}\n\n## Company\n- [About](${site.origin}/about-us)\n- [Packages](${site.origin}/packages)\n- [Case studies](${site.origin}/case-studies)\n- [Contact](${site.origin}/contact)\n`);
 await writeFile(join(OUT, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${site.origin}/sitemap.xml\n`);
 await writeFile(join(OUT, 'site.webmanifest'), JSON.stringify({
   name: 'Starvius', short_name: 'Starvius', start_url: '/', display: 'standalone', background_color: '#0F192D', theme_color: '#0F192D',

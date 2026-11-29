@@ -1,0 +1,33 @@
+# Starvius
+
+> Starvius is a founder-led UK business technology & digital systems consultancy based in South Yorkshire (Doncaster, Rotherham, Sheffield, Barnsley), working UK-wide. It builds websites, online shops, booking systems, POS & stock systems, workflow automation, AI integration and local SEO for small businesses, freelancers and community organisations. Founder: Jaan Nelson. Contact: hello@starvius.co.uk, +44 7747 121169. Free first consultation; fixed written quotes; no long contracts.
+
+## Services
+- [Digital Infrastructure](https://starvius.co.uk/services/digital-infrastructure): Fast, mobile-first sites, online shops and booking systems that turn visitors into customers.
+- [Business Systems](https://starvius.co.uk/services/business-systems): Tills, stock, CRM and dashboards connected — so every figure is one you can trust.
+- [Automation & AI](https://starvius.co.uk/services/automation-ai): Connect your tools so a booking or sale sets the next job in motion — automatically.
+- [Online Visibility](https://starvius.co.uk/services/online-visibility): Technical SEO, Google Business Profile and analytics measured by real enquiries.
+- [Support & Optimisation](https://starvius.co.uk/services/support-optimisation): Hosting, updates, backups, speed checks and training — with someone you can actually reach.
+- [Retail & grocery POS](https://starvius.co.uk/retail-grocery-pos-stock-management-uk): POS, stock control and click & collect for UK shops.
+
+## Who we help
+- [Websites for photographers](https://starvius.co.uk/websites-for/photographers): Fast, beautiful photography portfolio websites with galleries, client proofing links, packages and enquiry forms. Built for UK wedding, portrait and commercial photographers.
+- [Websites for musicians, bands & djs](https://starvius.co.uk/websites-for/musicians-djs): Artist websites with an electronic press kit (EPK), music players, gig listings and booking forms. Get more gigs as a UK musician, band or DJ. Free consultation.
+- [Websites for hair, beauty & barbers](https://starvius.co.uk/websites-for/hair-beauty): Booking-first websites for self-employed hairdressers, barbers, nail techs, lash and beauty therapists. Online booking, deposits, price lists and local SEO.
+- [Websites for tradespeople](https://starvius.co.uk/websites-for/tradespeople): Websites for UK plumbers, electricians, builders, decorators and landscapers. Quote request forms, project galleries, reviews and local SEO so customers call you direct.
+- [Websites for personal trainers & coaches](https://starvius.co.uk/websites-for/personal-trainers-coaches): Websites for UK personal trainers, coaches, tutors and therapists: packages, online booking, payments, client onboarding forms and testimonials. Free consultation.
+- [Websites for designers, videographers & creatives](https://starvius.co.uk/websites-for/creatives): Standout portfolio websites for graphic designers, videographers, illustrators, makeup artists and content creators. Case studies, showreels and enquiry forms that win clients.
+- [Websites for event & wedding suppliers](https://starvius.co.uk/websites-for/events-weddings): Websites for wedding and event suppliers: caterers, florists, venues, cake makers, decorators, entertainers and hire companies. Packages, availability checks and enquiry forms.
+
+## Guides
+- [How much does a website cost in the UK? (2026 guide)](https://starvius.co.uk/guides/how-much-does-a-website-cost-uk): Realistic 2026 UK website prices for freelancers and small businesses — DIY builders, freelancers and agencies compared, plus the running costs people forget.
+- [What should a photography portfolio website include?](https://starvius.co.uk/guides/photography-portfolio-website): A practical checklist for photographers and creatives: galleries, about page, packages, reviews, enquiry forms, speed and SEO — everything that turns visitors into bookings.
+- [Electronic press kit (EPK) for musicians & DJs: what to include](https://starvius.co.uk/guides/electronic-press-kit-musicians-djs): What an EPK is, why bookers expect one, and exactly what to put in it — bio, music, photos, video, highlights, gigs and booking details — for bands, artists and DJs.
+- [Google Business Profile checklist: rank higher in local search](https://starvius.co.uk/guides/google-business-profile-checklist): A practical Google Business Profile checklist for local businesses and sole traders: categories, services, photos, reviews and consistent details to rank in Maps.
+- [Lead directories vs your own website: how tradespeople can own their leads](https://starvius.co.uk/guides/tradespeople-own-website-vs-directories): Lead directories and paid listings vs your own website and Google profile — the real trade-offs for UK plumbers, electricians, builders and other tradespeople.
+
+## Company
+- [About](https://starvius.co.uk/about-us)
+- [Packages](https://starvius.co.uk/packages)
+- [Case studies](https://starvius.co.uk/case-studies)
+- [Contact](https://starvius.co.uk/contact)

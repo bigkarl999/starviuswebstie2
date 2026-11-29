@@ -310,6 +310,10 @@
     const area = params.get('area');
     const msg = F.message, cnt = $('[data-count]', form), status = $('[data-status]', form), prog = $('[data-form-progress]', form);
     if (area && !msg.value) msg.value = `Hi, I run a business in ${area.charAt(0).toUpperCase() + area.slice(1)} and I’d like to talk about…`;
+    const forWho = { photographers: 'a photographer', 'musicians-djs': 'a musician / DJ', 'hair-beauty': 'in hair & beauty', tradespeople: 'a tradesperson', 'personal-trainers-coaches': 'a personal trainer / coach', creatives: 'a freelance creative', 'events-weddings': 'an event / wedding supplier' }[params.get('for')];
+    if (forWho && !msg.value) { msg.value = `Hi, I’m ${forWho} and I’m looking for a website that…`; const c = form.querySelector('input[name=services][value="digital-infrastructure"]'); c && (c.checked = true); }
+    const pkg = params.get('package');
+    if (pkg && !msg.value) msg.value = `Hi, I’m interested in the ${pkg.charAt(0).toUpperCase() + pkg.slice(1)} package. My business is…`;
     const req = ['name', 'email', 'message', 'consent'];
     const progress = () => { const n = req.filter((k) => (F[k].type === 'checkbox' ? F[k].checked : F[k].value.trim())).length; prog.textContent = `${n}/${req.length} required`; };
     const setErr = (k, m) => { const e = $(`[data-err="${k}"]`, form); e && (e.textContent = m || ''); const f = F[k].closest('.field'); f && f.classList.toggle('invalid', !!m); F[k].setAttribute('aria-invalid', !!m); };

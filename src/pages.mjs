@@ -3,6 +3,8 @@ import {
   towns, townPath, tools, retail as R, privacy, terms, sectors,
 } from './data.mjs';
 import { icon } from './icons.mjs';
+import { audiences, audiencePath, audienceHub, packages } from './audiences.mjs';
+import { guides, guidePath } from './guides.mjs';
 import { esc, eyebrow, faqBlock, ctaBand, pageHero, crumbs, faqSchema } from './layout.mjs';
 
 const arrow = icon('arrow', 18);
@@ -147,7 +149,7 @@ export function home() {
       <div class="hero-copy">
         <p class="badge reveal"><span class="badge-dot"></span>UK-based business technology & digital systems consultancy</p>
         <h1 class="hero-h1">Digital systems that <span class="rotator" data-rotator aria-live="off"><span class="rot-word grad">actually work.</span></span></h1>
-        <p class="lede reveal">Time is money. We build systems that save both — websites, POS & stock, automation and AI that finally work together, set up in plain English for UK small businesses.</p>
+        <p class="lede reveal">Time is money. We build systems that save both — websites, POS & stock, automation and AI that finally work together, set up in plain English for UK small businesses and freelancers.</p>
         <div class="actions reveal"><a class="btn btn-primary magnetic" href="/contact">Book a free consultation ${arrow}</a><a class="btn btn-ghost" href="#automation">${icon('play', 16)} See it in action</a></div>
         <ul class="hero-trust reveal"><li>${icon('check', 16)}No long contracts</li><li>${icon('check', 16)}Clear, fixed scope</li><li>${icon('check', 16)}Reply within 24h</li></ul>
       </div>
@@ -195,7 +197,14 @@ export function home() {
     <div class="areas reveal"><span>${icon('pin', 18)} Serving South Yorkshire:</span>${towns.map((t) => `<a href="${townPath(t)}">${t.name}</a>`).join('')}<span class="muted">+ remote across the UK</span></div>
   </div></section>`;
 
-  return hero + marquee + finder() + problem + svcs + automationDemo() + work + calculator() + who + process + why + faqBlock(faqs) + ctaBand();
+  const freelancers = `<section class="section aud-sec"><div class="wrap">
+    <div class="sec-head sec-head-row reveal"><div>${eyebrow('Freelancers & self-employed')}<h2>Work for yourself? <span class="grad">We’ve got you.</span></h2></div><a class="btn btn-ghost btn-sm" href="${audienceHub.path}">All freelancer websites ${icon('arrow', 16)}</a></div>
+    <div class="aud-strip reveal">${audiences.map((a) => `<a href="${audiencePath(a)}" style="--ac:${a.accent}">${icon(a.icon, 18)}<span>${esc(a.short)}</span></a>`).join('')}</div>
+    <p class="lede-sm reveal" style="margin-top:22px">Portfolios that book shoots, press kits that land gigs, booking sites that fill the diary and quote forms that win jobs — at a price that works for one-person businesses.</p>
+  </div></section>`;
+  const guideTeaser = `<section class="section"><div class="wrap"><div class="sec-head sec-head-row reveal"><div>${eyebrow('Free guides')}<h2>Straight answers, <span class="grad">no jargon.</span></h2></div><a class="btn btn-ghost btn-sm" href="/guides">All guides ${icon('arrow', 16)}</a></div>
+    <div class="guide-grid">${guides.slice(0, 3).map(guideCard).join('')}</div></div></section>`;
+  return hero + marquee + finder() + problem + svcs + freelancers + automationDemo() + work + calculator() + who + process + why + guideTeaser + faqBlock(faqs) + ctaBand();
 }
 
 // ── SERVICES INDEX ──────────────────────────────────────────
@@ -426,7 +435,8 @@ export function townPage(t) {
   <section class="section"><div class="wrap split"><div class="split-intro reveal">${eyebrow('Why Starvius in ' + t.name)}<h2>Local expertise, <span class="grad">no jargon.</span></h2></div>
     <div class="reveal"><ul class="benefits col">${['Deep understanding of the South Yorkshire business landscape', `Face-to-face consultations available in ${t.name}`, 'Tailored solutions for retail, service and community sectors', 'Clear, practical business technology advice in plain English'].map((b) => `<span>${icon('check', 16)}${b}</span>`).join('')}</ul>
     <h3 class="sub-h">Also serving</h3><ul class="chips">${t.nearby.map((n) => `<li>${n}</li>`).join('')}</ul>
-    <h3 class="sub-h">Other areas</h3><p class="area-links">${others.map((o) => `<a class="link" href="${townPath(o)}">${o.name} ${icon('arrow', 14)}</a>`).join('')}</p></div></div></section>
+    <h3 class="sub-h">Other areas</h3><p class="area-links">${others.map((o) => `<a class="link" href="${townPath(o)}">${o.name} ${icon('arrow', 14)}</a>`).join('')}<a class="link" href="/south-yorkshire">All of South Yorkshire ${icon('arrow', 14)}</a></p>
+    <h3 class="sub-h">Freelancers in ${t.name}</h3><p class="area-links">${audiences.slice(0, 4).map((a) => `<a class="link" href="${audiencePath(a)}">${esc(a.short)} ${icon('arrow', 14)}</a>`).join('')}</p></div></div></section>
   ${faqBlock([[`Do you visit businesses in ${t.name}?`, `Yes. We’re based in South Yorkshire and face-to-face consultations in ${t.name} can be arranged. Plenty of work can also be done remotely if that suits you better.`], ...faqs.slice(1, 4)])}
   ${ctaBand(`Let’s talk about your ${t.name} <span class="grad">business.</span>`)}`;
 }
@@ -451,4 +461,161 @@ export function notFound() {
     <p class="lede">The page you’re after might have moved, or the link has a typo. Let’s get you back on course.</p>
     <div class="actions"><a class="btn btn-primary" href="/">Back home ${arrow}</a><a class="btn btn-ghost" href="/services">Explore services</a><button class="btn btn-ghost" type="button" data-cmd-open>${icon('search', 16)} Search</button></div>
   </div></section>`;
+}
+
+// ═════════════════════════════════════════════════════════
+//  WHO WE HELP · PACKAGES · GUIDES · SOUTH YORKSHIRE
+// ═════════════════════════════════════════════════════════
+
+function audienceCard(a, i) {
+  return `<a class="aud-card reveal" data-spot href="${audiencePath(a)}" style="--d:${(i % 4) * 70}ms;--ac:${a.accent}">
+    <span class="aud-ico">${icon(a.icon, 24)}</span><h3>${esc(a.name)}</h3><p>${esc(a.lede.split('. ')[0])}.</p>
+    <span class="svc-go">See how ${icon('arrowUp', 16)}</span></a>`;
+}
+
+function guideCard(g, i) {
+  return `<a class="guide-card reveal" data-spot href="${guidePath(g)}" style="--d:${(i % 3) * 70}ms">
+    <div class="gc-top"><span class="gc-ico">${icon(g.icon, 22)}</span><span class="pill">${esc(g.category)}</span></div>
+    <h3>${esc(g.title)}</h3><p>${esc(g.desc)}</p>
+    <span class="gc-meta">${icon('clock', 14)} ${g.mins} min read <span class="link">Read ${icon('arrow', 14)}</span></span></a>`;
+}
+
+export function packagesBlock(head = true) {
+  return `<section class="section pkg-sec" id="packages"><div class="wrap">
+    ${head ? `<div class="sec-head reveal">${eyebrow('Packages')}<h2>Clear packages. <span class="grad">Fixed quotes.</span></h2><p class="lede-sm">Every project gets a written scope and a fixed price before work starts — no long contracts, no surprise invoices.</p></div>` : ''}
+    <div class="pkg-grid">${packages.map((p, i) => `<div class="pkg reveal${p.featured ? ' pkg-feat' : ''}" data-spot style="--d:${i * 80}ms">
+      <span class="pill${p.featured ? ' pill-cy' : ''}">${esc(p.tag)}</span><h3>${esc(p.name)}</h3>
+      <p class="pkg-price">${p.price ? esc(p.price) : 'Fixed quote'}</p><p class="pkg-blurb">${esc(p.blurb)}</p>
+      <ul>${p.items.map((x) => `<li>${icon('check', 15)}${esc(x)}</li>`).join('')}</ul>
+      <a class="btn ${p.featured ? 'btn-primary' : 'btn-ghost'} btn-block" href="/contact?package=${p.id}">Get a quote ${icon('arrow', 16)}</a></div>`).join('')}</div>
+    <p class="pkg-note reveal">${icon('shield', 16)} Free first consultation · You own everything once paid · Hosting & support options available</p>
+  </div></section>`;
+}
+
+function blueprint(a) {
+  return `<div class="bp reveal" data-spot style="--ac:${a.accent}" aria-label="Typical pages on a website for ${esc(a.short.toLowerCase())}">
+    <div class="bp-head"><span>${icon('grid', 16)} site-blueprint.map</span><span class="bp-tag">${esc(a.short)}</span></div>
+    <div class="bp-root"><span>${icon('browser', 16)} yourname.co.uk</span></div>
+    <ul class="bp-tree">${a.pages.map((p, i) => `<li style="--i:${i}"><span>${esc(p)}</span></li>`).join('')}</ul>
+    <div class="bp-foot">${icon('check', 14)} Mobile-first · SEO-ready · Editable by you</div></div>`;
+}
+
+export function audiencesHubPage() {
+  return pageHero({
+    trail: [['Who we help']],
+    eb: 'Freelancers & self-employed',
+    h1: 'Websites for people who <span class="grad">work for themselves.</span>',
+    lede: 'Photographers, musicians, stylists, trades, coaches, creatives and event suppliers — you’re great at what you do, but clients still need to find you, trust you and book you. We build fast, beautiful websites that do exactly that, at a price that makes sense for one-person businesses.',
+    actions: `<a class="btn btn-primary magnetic" href="/contact">Book a free consultation ${arrow}</a><a class="btn btn-ghost" href="#packages">See packages</a>`,
+  }) + `
+  <section class="section"><div class="wrap"><div class="sec-head reveal">${eyebrow('Pick your field')}<h2>Built around <span class="grad">how you work.</span></h2><p class="lede-sm">Every field needs something different — a booking calendar for a barber, a press kit for a DJ, a quote form for a plumber.</p></div>
+    <div class="aud-grid">${audiences.map(audienceCard).join('')}</div></div></section>
+  <section class="section"><div class="wrap split">
+    <div class="split-intro reveal">${eyebrow('Why your own website')}<h2>Social media is rented. <span class="grad">Your website is owned.</span></h2></div>
+    <div class="reveal"><p class="big-p">Instagram, directories and marketplaces are great for being seen — but you don’t control the algorithm, the fees or your reviews.</p>
+      <div class="vs"><div class="vs-col vs-bad"><h3>${icon('x', 16)} Platform only</h3><ul><li>Reach depends on an algorithm</li><li>Competitors one swipe away</li><li>Fees & rules can change overnight</li><li>Bookings stuck in DMs</li></ul></div>
+      <div class="vs-col vs-good"><h3>${icon('check', 16)} Your own site</h3><ul><li>Found on Google for your services</li><li>Your work, reviews & prices in one place</li><li>Bookings, deposits & enquiries 24/7</li><li>A brand you own and control</li></ul></div></div></div>
+  </div></section>
+  ${packagesBlock()}
+  <section class="section"><div class="wrap"><div class="sec-head sec-head-row reveal"><div>${eyebrow('Free guides')}<h2>Learn before <span class="grad">you spend.</span></h2></div><a class="btn btn-ghost btn-sm" href="/guides">All guides ${icon('arrow', 16)}</a></div>
+    <div class="guide-grid">${guides.slice(0, 3).map(guideCard).join('')}</div></div></section>
+  ${faqBlock([
+    ['I’m just starting out — is a website worth it?', 'Often, yes. A simple, professional site makes you look established, gives clients one link with everything they need and starts building your presence on Google from day one.'],
+    ['Can I update it myself?', 'Yes. We build sites you can update day-to-day — new photos, prices, gigs or projects — and we show you how.'],
+    ['Do you work with people outside South Yorkshire?', 'Yes. We’re based in South Yorkshire but work with freelancers and small businesses across the UK, mostly remotely.'],
+    ['How long does it take?', 'A focused freelancer site is usually a matter of weeks, depending on how quickly content and photos are ready. You’ll get a timeline with your quote.'],
+  ])}${ctaBand('Ready to look as good online <span class="grad">as your work?</span>')}`;
+}
+
+export function audiencePage(a) {
+  const g = guides.find((x) => x.id === a.guide);
+  const others = audiences.filter((x) => x.id !== a.id).slice(0, 3);
+  return pageHero({
+    trail: [['Who we help', audienceHub.path], [a.name]],
+    eb: 'Websites for ' + a.short.toLowerCase(),
+    h1: a.h1,
+    lede: esc(a.lede),
+    actions: `<a class="btn btn-primary magnetic" href="/contact?for=${a.id}">Get a free consultation ${arrow}</a><a class="btn btn-ghost" href="#needs">What you get</a>`,
+    aside: blueprint(a),
+  }) + `
+  <section class="section"><div class="wrap split">
+    <div class="split-intro reveal">${eyebrow('Sound familiar?')}<h2>What’s holding <span class="grad">you back.</span></h2></div>
+    <ul class="pain-list reveal">${a.pains.map((p) => `<li data-spot>${icon('bolt', 18)}<span>${esc(p)}</span></li>`).join('')}</ul>
+  </div></section>
+  <section class="section" id="needs"><div class="wrap"><div class="sec-head reveal">${eyebrow('What your site needs')}<h2>Everything ${esc(a.short.toLowerCase())} <span class="grad">need to win clients.</span></h2></div>
+    <div class="inc-grid three">${a.needs.map(([n, d], i) => `<div class="inc reveal" data-spot style="--d:${(i % 3) * 70}ms"><span class="inc-n">0${i + 1}</span><h3>${esc(n)}</h3><p>${esc(d)}</p></div>`).join('')}</div></div></section>
+  <section class="section scen-sec"><div class="wrap"><div class="scen reveal" data-spot>
+    <div>${eyebrow('Common question')}<h2>${esc(a.example.q)}</h2></div><div><p class="big-p">${esc(a.example.a)}</p></div>
+  </div></div></section>
+  ${packagesBlock()}
+  ${g ? `<section class="section"><div class="wrap"><div class="sec-head reveal">${eyebrow('Free guide')}<h2>Read this <span class="grad">first.</span></h2></div><div class="guide-grid one">${guideCard(g, 0)}</div></div></section>` : ''}
+  ${faqBlock([...a.faqs, ['How much does it cost?', 'Every project gets a fixed, written quote after a free consultation. See our packages above or read our guide to UK website costs.']])}
+  <section class="section rel-sec"><div class="wrap"><div class="sec-head reveal">${eyebrow('We also help')}<h2>Other <span class="grad">freelancers.</span></h2></div><div class="aud-grid three">${others.map(audienceCard).join('')}</div></div></section>
+  ${ctaBand(`Let’s build your <span class="grad">${esc(a.short.toLowerCase())} website.</span>`)}`;
+}
+export const audienceFaqs = (a) => [...a.faqs, ['How much does it cost?', 'Every project gets a fixed, written quote after a free consultation. See our packages above or read our guide to UK website costs.']];
+
+export function packagesPage() {
+  return pageHero({
+    trail: [['Packages']],
+    eb: 'Packages & pricing',
+    h1: 'Simple packages. <span class="grad">Honest prices.</span>',
+    lede: 'Whether you’re a freelancer who needs a stunning portfolio or a shop that needs its till, stock and website talking to each other — there’s a package that fits. Every quote is fixed and agreed in writing before we start.',
+  }) + packagesBlock(false) + `
+  <section class="section"><div class="wrap split"><div class="split-intro reveal">${eyebrow('Every package includes')}<h2>The things that <span class="grad">always matter.</span></h2></div>
+    <div class="reveal"><div class="benefits">${['Free first consultation', 'Fixed written quote', 'Mobile-first design', 'Fast loading & SEO foundations', 'Secure HTTPS', 'Training & handover', 'You own it on full payment', 'No long contracts'].map((b) => `<span>${icon('check', 16)}${b}</span>`).join('')}</div>
+    <p class="muted" style="margin-top:20px">Not sure which fits? Read <a class="link" href="/guides/how-much-does-a-website-cost-uk">how much a website costs in the UK ${icon('arrow', 14)}</a></p></div></div></section>
+  ${faqBlock([
+    ['Why don’t you show exact prices for everything?', 'Because a one-page portfolio and an online shop connected to your till are very different jobs. After a free consultation you get a fixed, written quote — and that price doesn’t change unless the scope does.'],
+    ['Do you charge monthly?', 'Builds are a one-off project price. Hosting, maintenance and support are optional and agreed separately, with no lock-in.'],
+    ['Can I pay in stages?', 'A deposit is typically required before work starts, with the balance on completion. Staged payments can be agreed for larger projects.'],
+    ['What do I need to provide?', 'Your logo (if you have one), photos of your work and a rough idea of your services. We can help with writing and structure.'],
+  ])}${ctaBand()}`;
+}
+
+export function guidesIndex() {
+  return pageHero({
+    trail: [['Guides']],
+    eb: 'Free guides',
+    h1: 'Straight answers for <span class="grad">small businesses.</span>',
+    lede: 'Plain-English guides on websites, pricing, local SEO and getting more clients — for freelancers, sole traders and small businesses across the UK.',
+  }) + `<section class="section"><div class="wrap"><div class="guide-grid">${guides.map(guideCard).join('')}</div></div></section>${ctaBand('Prefer to just <span class="grad">ask us?</span>')}`;
+}
+
+export function guidePage(g) {
+  const auds = g.audience.map((id) => audiences.find((a) => a.id === id)).filter(Boolean);
+  const more = guides.filter((x) => x.id !== g.id).slice(0, 3);
+  const date = new Date(g.date).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+  return `<section class="phero guide-hero"><div class="phero-bg" aria-hidden="true"><div class="grid-bg"></div><div class="orb orb-1"></div><div class="orb orb-2"></div></div><div class="wrap">
+    ${crumbs([['Guides', '/guides'], [g.category]])}
+    <div class="phero-grid solo"><div class="phero-copy">${eyebrow(esc(g.category) + ' guide')}<h1 class="h1 h1-guide">${esc(g.title)}</h1><p class="lede">${esc(g.desc)}</p>
+    <p class="byline"><span class="by-av">JN</span><span>By <a href="/about-us">Jaan Nelson</a>, founder of Starvius<br><small><time datetime="${g.date}">${date}</time> · ${g.mins} min read</small></span></p></div></div></div></section>
+  <section class="section article-sec"><div class="wrap article-grid">
+    <article class="prose article">
+      <div class="takeaways"><h2>${icon('bolt', 18)} Key takeaways</h2><ul>${g.takeaways.map((t) => `<li>${esc(t)}</li>`).join('')}</ul></div>
+      ${g.body}
+    </article>
+    <aside class="article-side"><div class="side-card" data-spot><p class="eyebrow"><span class="eb-dot"></span>Need a hand?</p><h3>Free, no-pressure consultation</h3><p>Tell us what you need and get a fixed quote — no jargon.</p><a class="btn btn-primary btn-block" href="/contact">Talk to us ${icon('arrow', 16)}</a></div>
+      ${auds.length ? `<div class="side-card"><h3>Built for</h3><ul class="side-links">${auds.map((a) => `<li><a href="${audiencePath(a)}">${icon(a.icon, 16)}${esc(a.name)}</a></li>`).join('')}</ul></div>` : ''}
+    </aside>
+  </div></section>
+  <section class="section"><div class="wrap"><div class="sec-head reveal">${eyebrow('Keep reading')}<h2>More <span class="grad">guides.</span></h2></div><div class="guide-grid">${more.map(guideCard).join('')}</div></div></section>
+  ${ctaBand()}`;
+}
+
+export function regionHub() {
+  return pageHero({
+    trail: [['South Yorkshire']],
+    eb: 'South Yorkshire',
+    h1: 'Business technology across <span class="grad">South Yorkshire.</span>',
+    lede: 'Starvius is based in South Yorkshire and works with businesses, freelancers and community organisations in Doncaster, Rotherham, Sheffield and Barnsley — with face-to-face consultations locally and remote support across the UK.',
+    actions: `<a class="btn btn-primary magnetic" href="/contact">Book a free consultation ${arrow}</a>`,
+  }) + `
+  <section class="section"><div class="wrap"><div class="sec-head reveal">${eyebrow('Choose your area')}<h2>Local help, <span class="grad">close to home.</span></h2></div>
+    <div class="who-grid">${towns.map((t, i) => `<a class="who reveal" data-spot href="${townPath(t)}" style="--d:${i * 70}ms"><span class="who-ico">${icon('pin', 24)}</span><h3>${t.name}</h3><p>${esc(t.focus.map(([n]) => n).join(' · '))}</p><span class="link">Explore ${icon('arrow', 14)}</span></a>`).join('')}</div></div></section>
+  <section class="section"><div class="wrap split"><div class="split-intro reveal">${eyebrow('What we do locally')}<h2>One partner for <span class="grad">every system.</span></h2></div>
+    <div class="reveal"><p class="big-p">Websites, online shops, booking systems, POS and stock, automation, AI and local SEO — set up properly and explained in plain English.</p>
+    <ul class="chips">${services.map((s) => `<li><a href="${servicePath(s)}">${esc(s.name)}</a></li>`).join('')}<li><a href="${retailPath}">Retail & grocery</a></li><li><a href="${audienceHub.path}">Freelancer websites</a></li></ul></div></div></section>
+  <section class="section"><div class="wrap"><div class="sec-head reveal">${eyebrow('Local work')}<h2>Proof, <span class="grad">right here.</span></h2></div><div class="proj-grid one">${projectCard(projects[0], 0)}</div></div></section>
+  ${ctaBand('Let’s talk about your <span class="grad">South Yorkshire business.</span>')}`;
 }

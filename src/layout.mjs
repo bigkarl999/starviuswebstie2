@@ -1,5 +1,7 @@
 import { site, services, servicePath, retailPath, towns, townPath, projects, projectPath } from './data.mjs';
 import { icon } from './icons.mjs';
+import { audiences, audiencePath, audienceHub } from './audiences.mjs';
+import { guides, guidePath } from './guides.mjs';
 
 export const esc = (s = '') =>
   String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -27,7 +29,8 @@ export function orgSchema() {
       { '@type': 'Country', name: 'United Kingdom' },
     ],
     sameAs: [site.instagram, site.facebook],
-    knowsAbout: ['Website development', 'E-commerce', 'Point of sale systems', 'Inventory management', 'CRM', 'Workflow automation', 'AI integration', 'Technical SEO', 'Live streaming systems'],
+    audience: audiences.map((a) => ({ '@type': 'BusinessAudience', name: a.name })),
+    knowsAbout: ['Portfolio websites', 'Electronic press kits', 'Online booking systems', 'Website development', 'E-commerce', 'Point of sale systems', 'Inventory management', 'CRM', 'Workflow automation', 'AI integration', 'Technical SEO', 'Live streaming systems'],
     hasOfferCatalog: {
       '@type': 'OfferCatalog',
       name: 'Business technology services',
@@ -75,8 +78,16 @@ function header(path) {
           <a class="mega-feature" href="${retailPath}"><span class="pill">Industry</span><b>Retail & grocery systems</b><small>POS, stock control & click-and-collect — try the live till demo.</small><span class="mega-go">Explore ${icon('arrow', 16)}</span></a>
         </div>
       </div>
-      <a class="nav-link" href="${retailPath}"${cur(retailPath)}>Retail</a>
+      <div class="has-mega">
+        <a href="${audienceHub.path}"${cur('/websites-for')} class="nav-link">Who we help <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+        <div class="mega mega-aud" role="group" aria-label="Who we help">
+          <div class="mega-grid mega-2">${audiences.map((a) => `<a class="mega-item" href="${audiencePath(a)}"><span class="mega-ico">${icon(a.icon, 20)}</span><span><b>${esc(a.name)}</b><small>${esc(a.tagline)}</small></span></a>`).join('')}
+          <a class="mega-item" href="${retailPath}"><span class="mega-ico">${icon('cart', 20)}</span><span><b>Shops & retailers</b><small>POS, stock & click-and-collect</small></span></a></div>
+          <a class="mega-feature" href="/packages"><span class="pill">Packages</span><b>Fixed quotes, no lock-in</b><small>Launch, Professional & Growth packages for freelancers and small businesses.</small><span class="mega-go">See packages ${icon('arrow', 16)}</span></a>
+        </div>
+      </div>
       <a class="nav-link" href="/case-studies"${cur('/case-studies')}>Work</a>
+      <a class="nav-link" href="/guides"${cur('/guides')}>Guides</a>
       <a class="nav-link" href="/about-us"${cur('/about-us')}>About</a>
       <a class="nav-link" href="/contact"${cur('/contact')}>Contact</a>
     </nav>
@@ -92,8 +103,12 @@ function header(path) {
     <p class="mm-label">Services</p>
     ${services.map((s) => `<a href="${servicePath(s)}">${icon(s.icon, 20)}${esc(s.name)}</a>`).join('')}
     <a href="${retailPath}">${icon('cart', 20)}Retail & grocery</a>
+    <p class="mm-label">Who we help</p>
+    ${audiences.map((a) => `<a href="${audiencePath(a)}">${icon(a.icon, 20)}${esc(a.name)}</a>`).join('')}
+    <a href="/packages">${icon('tag', 20)}Packages</a>
     <p class="mm-label">Company</p>
     <a href="/case-studies">${icon('star', 20)}Our work</a>
+    <a href="/guides">${icon('book', 20)}Guides</a>
     <a href="/about-us">${icon('user', 20)}About</a>
     <a href="/contact">${icon('mail', 20)}Contact</a>
   </nav>
@@ -122,6 +137,12 @@ export function searchIndex() {
     ['All services', '/services', 'Page'],
     ...services.map((s) => [s.name, servicePath(s), s.short]),
     ['Retail & grocery POS', retailPath, 'Industry'],
+    ['Who we help — freelancers', audienceHub.path, 'Page'],
+    ...audiences.map((a) => ['Websites for ' + a.name.toLowerCase(), audiencePath(a), 'Who we help']),
+    ['Packages & pricing', '/packages', 'Page'],
+    ['All guides', '/guides', 'Guides'],
+    ...guides.map((g) => [g.title, guidePath(g), 'Guide']),
+    ['South Yorkshire', '/south-yorkshire', 'Location'],
     ['Case studies', '/case-studies', 'Work'],
     ...projects.map((p) => [p.name, projectPath(p), 'Case study']),
     ['About Starvius', '/about-us', 'Company'],
@@ -157,8 +178,9 @@ function footer() {
       </div>
       <div class="foot-cols">
         <div><h2>Services</h2><ul>${services.map((s) => `<li><a href="${servicePath(s)}">${esc(s.name)}</a></li>`).join('')}<li><a href="${retailPath}">Retail & grocery</a></li></ul></div>
-        <div><h2>Company</h2><ul><li><a href="/about-us">About</a></li><li><a href="/case-studies">Case studies</a></li><li><a href="/contact">Contact</a></li><li><a href="/services">All services</a></li></ul></div>
-        <div><h2>Areas</h2><ul>${towns.map((t) => `<li><a href="${townPath(t)}">${t.name}</a></li>`).join('')}<li><span class="muted">& across the UK</span></li></ul></div>
+        <div><h2>Who we help</h2><ul>${audiences.map((a) => `<li><a href="${audiencePath(a)}">${esc(a.short)}</a></li>`).join('')}<li><a href="${audienceHub.path}">All freelancers</a></li></ul></div>
+        <div><h2>Company</h2><ul><li><a href="/about-us">About</a></li><li><a href="/case-studies">Case studies</a></li><li><a href="/packages">Packages</a></li><li><a href="/guides">Guides</a></li><li><a href="/contact">Contact</a></li></ul></div>
+        <div><h2>Areas</h2><ul><li><a href="/south-yorkshire">South Yorkshire</a></li>${towns.map((t) => `<li><a href="${townPath(t)}">${t.name}</a></li>`).join('')}<li><span class="muted">& across the UK</span></li></ul></div>
       </div>
     </div>
     <div class="foot-big" aria-hidden="true">Starvius<span>.</span></div>
@@ -210,7 +232,7 @@ export function pageHero({ trail, eb, h1, lede, actions = '', aside = '', cls = 
 export function render(page) {
   const { path, title, description, body, schema = [], trail = [], noindex = false, kind = 'WebPage', ogImage } = page;
   const url = site.origin + (path === '/' ? '/' : path);
-  const fullTitle = path === '/' ? title : `${title} | Starvius`;
+  const fullTitle = path === '/' || title.length > 50 ? title : `${title} | Starvius`;
   const img = site.origin + (ogImage || '/img/og-default.png');
   const graph = {
     '@context': 'https://schema.org',
@@ -236,7 +258,7 @@ ${noindex ? '<meta name="robots" content="noindex, follow">' : '<meta name="robo
 <meta name="google-site-verification" content="D0cqwgHG-3umyn_d-mD8UcLyWo8ev3U-TVAUAE3xigw">
 <meta name="geo.region" content="GB-ENG">
 <meta name="geo.placename" content="South Yorkshire">
-<meta property="og:type" content="website">
+<meta property="og:type" content="${page.ogType || 'website'}">
 <meta property="og:site_name" content="Starvius">
 <meta property="og:locale" content="en_GB">
 <meta property="og:title" content="${esc(fullTitle)}">
