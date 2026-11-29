@@ -750,7 +750,7 @@ a.cc:hover { border-color: rgba(0,212,255,.4); }
 
 /* ═══ Who we help · packages · guides ═══════════════════ */
 .foot-cols { grid-template-columns: repeat(4, 1fr); }
-.mega-aud { width: min(900px, 94vw); }
+.mega-aud { width: min(1140px, 96vw); grid-template-columns: 2.7fr 1fr; position: fixed; top: calc(var(--nav-h) - 8px); left: 50%; }
 .mega-2 { grid-template-columns: 1fr 1fr; }
 .chips a { color: inherit; }
 .chips a:hover { color: var(--white); }
@@ -943,3 +943,15 @@ a.cc:hover { border-color: rgba(0,212,255,.4); }
   .crm-board { min-height: 0; }
   .crm-next { opacity: 1; }
 }
+
+/* ═══ Industries ═══════════════════════════════════════ */
+.ind-jump-sec { padding-block: 36px 0; }
+.ind-jump { display: flex; flex-wrap: wrap; gap: 10px; }
+.ind-jump a { display: inline-flex; align-items: center; gap: 10px; padding: 12px 16px; border-radius: 999px; border: 1px solid var(--line-2); background: var(--card); color: var(--white); font-weight: 600; transition: all .25s var(--ease); }
+.ind-jump a .ico { color: var(--ac); }
+.ind-jump a small { font-family: var(--mono); font-size: .72rem; color: var(--ac); background: color-mix(in srgb, var(--ac) 14%, transparent); padding: 1px 8px; border-radius: 999px; }
+.ind-jump a:hover { border-color: var(--ac); transform: translateY(-2px); }
+.ind-cat { padding-block: clamp(48px, 7vw, 88px); }
+.ind-cat + .ind-cat { border-top: 1px solid var(--line); }
+.ind-card { min-height: 210px; }
+.mega-cols.three { grid-template-columns: 1fr 1fr 1fr; }

@@ -644,3 +644,197 @@ ${src([
 ])}`,
   },
 );
+
+guides.push(
+  {
+    id: 'garage-mot-repeat-business',
+    title: 'How garages and MOT centres win repeat bookings',
+    seoTitle: 'Garage & MOT Centre Marketing: How to Win Repeat Bookings',
+    desc: 'MOT fees are capped, so growth comes from full diaries and repeat customers. Practical ways garages use online booking, early reminders and follow-up to keep cars coming back.',
+    category: 'Automotive',
+    date: '2026-11-30',
+    mins: 6,
+    icon: 'car',
+    audience: [],
+    industries: ['mot-centres', 'garages-mechanics', 'car-servicing-centres'],
+    service: 'automation-ai',
+    takeaways: [
+      'MOT fees are capped by law — profit comes from volume, retests, servicing and repairs.',
+      'The government sends free MOT reminders, so yours need to arrive earlier and make booking easier.',
+      'Online slot booking captures customers who don’t want to phone.',
+      'Advisories are future work: follow them up with reminders and quotes.',
+    ],
+    body: `
+<p>For MOT centres and independent garages, the MOT is often the start of the relationship, not the whole of it. The fee itself is capped — GOV.UK sets maximum fees by vehicle class, and centres can charge less but not more — so the real value is in keeping your testing bay full and turning one-off visits into long-term customers.</p>
+
+<h2>1. Make booking effortless</h2>
+<p>Many drivers would rather book at 10pm on their phone than call during working hours. Online slot booking that reflects your real tester and bay capacity captures those customers — and stops booking calls interrupting your workshop.</p>
+
+<h2>2. Send your reminders first</h2>
+<p>Drivers can sign up for free MOT reminders from GOV.UK, which arrive about a month before the due date. Drivers can also have their MOT up to a month before expiry without losing their renewal date. That means your own reminder — sent a few weeks earlier, with a one-tap booking link — can land before the official one and before a competitor’s.</p>
+
+<h2>3. Bundle MOT and service</h2>
+<p>Offer MOT plus interim or full service at booking. It’s convenient for customers and fills more workshop hours per visit.</p>
+
+<h2>4. Follow up advisories</h2>
+<p>Every advisory on an MOT certificate is a future job. Record them, send a clear explanation and quote, and schedule a reminder before they become a fail next year.</p>
+
+<h2>5. Keep customers updated</h2>
+<p>“Ready to collect” texts, digital approvals for extra work and photo-based health checks reduce phone calls and build trust.</p>
+
+<h2>6. Win the local search</h2>
+<p>“MOT near me” is a local search. A complete Google Business Profile with accurate hours, photos and a steady flow of reviews is as important as your website.</p>
+
+<div class="callout">See our websites and systems for <a href="/industries/mot-centres">MOT centres</a>, <a href="/industries/garages-mechanics">garages</a> and <a href="/industries/car-servicing-centres">service centres</a>.</div>
+
+${src([
+  ['GOV.UK — MOT test fees', 'https://www.gov.uk/mot-test-fees'],
+  ['MoneySavingExpert — Cheap MOTs and free reminders', 'https://blog.moneysavingexpert.com/travel/cheap-mot'],
+  ['AXA — MOT testing guide', 'https://www.axa.co.uk/car-insurance/tips-and-guides/mot-testing-guide-everything-you-need-to-know/'],
+])}`,
+  },
+  {
+    id: 'car-dealer-website-finance-rules',
+    title: 'Car dealer websites and finance: what the FCA rules mean for you',
+    seoTitle: 'Car Dealer Website Finance Rules: Representative Examples & Broker Wording',
+    desc: 'A practical guide for independent car dealers promoting finance online: when a representative example is needed, credit broker statements and common website mistakes.',
+    category: 'Automotive',
+    date: '2026-11-30',
+    mins: 5,
+    icon: 'car',
+    audience: [],
+    industries: ['car-dealers'],
+    service: 'digital-infrastructure',
+    takeaways: [
+      'Mentioning a monthly payment or rate can trigger the need for a prominent representative example.',
+      'Incentive phrases like “instant decision” can trigger a representative APR.',
+      'Make clear you are a credit broker, not a lender, and include your firm details.',
+      'Use your finance provider’s approved wording and get it checked.',
+    ],
+    body: `
+<p>Most independent dealers offer finance through a lender, which makes them credit brokers under FCA rules. Your website and social media posts can be financial promotions — so the way you show monthly payments matters. <em>This is a practical overview, not legal advice.</em></p>
+
+<h2>When you need a representative example</h2>
+<p>The FCA’s own car-finance case study highlights common mistakes: mentioning a weekly or monthly payment without a no-less-prominent representative example, using incentive statements such as “instant decision” without a representative APR, and failing to include a prominent credit broker statement. The detailed rules are in the FCA’s Consumer Credit sourcebook (CONC 3.5).</p>
+
+<h2>Credit broker statement</h2>
+<p>Customers must understand whether they are dealing with a lender or a broker. Finance providers commonly supply standard wording stating that you act as a credit broker and not a lender, along with commission disclosure. Your firm name and address should be clear too.</p>
+
+<h2>Common website mistakes</h2>
+<ul>
+<li>“From £199 a month” on a stock page with no representative example.</li>
+<li>Representative examples hidden in tiny text or behind a click.</li>
+<li>No indication of who the lender is or what capacity you act in.</li>
+<li>Out-of-date rates left on vehicles after terms change.</li>
+</ul>
+
+<h2>How to build it properly</h2>
+<ul>
+<li>Use templates that place the representative example at the right prominence wherever payments appear.</li>
+<li>Pull wording from your finance provider’s approved guidelines.</li>
+<li>Keep finance details in one place so updates apply site-wide.</li>
+<li>Have your finance provider or compliance support check the result.</li>
+</ul>
+<p>The FCA has taken action against motor finance firms whose online adverts lacked representative examples or didn’t make clear whether customers were dealing with a broker or lender — so it’s worth getting right.</p>
+
+<div class="callout">See our <a href="/industries/car-dealers">websites for used car dealers</a>.</div>
+
+${src([
+  ['FCA — Financial promotions case studies (car finance)', 'https://www.fca.org.uk/firms/financial-promotions-adverts/case-studies'],
+  ['FCA — Regulatory guide for credit brokers: promoting your business', 'https://www.fca.org.uk/firms/regulatory-guide-credit-brokers/section-2'],
+  ['FCA Handbook — CONC 3.5', 'https://handbook.fca.org.uk/handbook/conc3/conc3s5'],
+  ['FCA — Press release on motor finance online adverts', 'https://www.fca.org.uk/news/press-releases/fca-bans-motor-finance-firms-range-online-adverts/printable/print'],
+])}`,
+  },
+  {
+    id: 'healthcare-website-compliance',
+    title: 'Healthcare and aesthetics websites: CQC ratings and advertising rules',
+    seoTitle: 'Clinic Website Compliance: CQC Rating Display & Botox Advertising Rules',
+    desc: 'What dental practices, care providers and aesthetics clinics need to know about displaying CQC ratings online and advertising prescription-only treatments such as Botox.',
+    category: 'Health',
+    date: '2026-11-30',
+    mins: 5,
+    icon: 'heart',
+    audience: [],
+    industries: ['dental-practices', 'care-providers', 'aesthetics-clinics', 'physio-chiro-clinics'],
+    service: 'digital-infrastructure',
+    takeaways: [
+      'CQC-rated providers must display their rating on their website as well as at premises.',
+      'CQC’s official widget is the simplest way to keep it accurate.',
+      'Prescription-only medicines such as Botox cannot be advertised to the public.',
+      'Promote consultations and concerns, not the prescription-only product.',
+    ],
+    body: `
+<p>Health and care websites carry obligations that ordinary business sites don’t. Two of the most common: displaying CQC ratings, and the rules on advertising prescription-only medicines. <em>This is a practical overview, not legal advice.</em></p>
+
+<h2>Displaying your CQC rating</h2>
+<p>Under Regulation 20A of the Health and Social Care Act 2008 (Regulated Activities) Regulations 2014, providers that have received a CQC rating must display it conspicuously and legibly at each location and on their website, if they have one. CQC provides an official widget for websites and says it may take action where ratings are not displayed or are inconspicuous.</p>
+<ul>
+<li>Use CQC’s official widget so the rating updates automatically.</li>
+<li>Place it where people will see it — typically the homepage and location pages.</li>
+<li>For multiple locations, show the right rating for each.</li>
+</ul>
+
+<h2>Advertising Botox and other prescription-only medicines</h2>
+<p>The ASA explains that Botox and other botulinum toxin products are prescription-only medicines and cannot be advertised to the public. This applies to your own website and social media, including references in hashtags and images.</p>
+<p>What clinics can do, according to ASA guidance:</p>
+<ul>
+<li>Promote <strong>consultations</strong> where a range of treatments is discussed.</li>
+<li>Write concern-led pages (for example, lines and wrinkles) without naming or promoting the prescription-only product.</li>
+<li>Advertise directly to healthcare professionals in media addressed only to them.</li>
+</ul>
+
+<h2>Responsible claims and imagery</h2>
+<p>Keep claims factual, avoid exploiting insecurities and be careful with before-and-after images. When in doubt, check the latest ASA/CAP guidance or seek advice.</p>
+
+<div class="callout">See our websites for <a href="/industries/dental-practices">dental practices</a>, <a href="/industries/aesthetics-clinics">aesthetics clinics</a> and <a href="/industries/care-providers">care providers</a>.</div>
+
+${src([
+  ['CQC — Regulation 20A: display of performance assessments', 'https://www.cqc.org.uk/guidance-regulation/providers/regulations-service-providers-and-managers/health-social-care-act/regulation-20a'],
+  ['CQC — How providers must display ratings', 'https://www.cqc.org.uk/cqc-ratings-and-promotional-graphics/how-providers-must-display-ratings'],
+  ['ASA — Botox FAQs', 'https://www.asa.org.uk/news/botox-frequently-asked-questions-faqs.html'],
+  ['ASA — Smoothing out the wrinkles of advertising Botox', 'https://www.asa.org.uk/news/smoothing-out-the-wrinkles-of-advertising-botox.html'],
+])}`,
+  },
+  {
+    id: 'food-hygiene-rating-online',
+    title: 'Food hygiene ratings online: should your website show yours?',
+    seoTitle: 'Food Hygiene Rating on Your Website: Rules & Best Practice (UK)',
+    desc: 'Where display of food hygiene ratings is a legal requirement, how to show your rating online properly, and why it helps restaurants, takeaways and cafés win direct orders.',
+    category: 'Hospitality',
+    date: '2026-11-30',
+    mins: 4,
+    icon: 'cup',
+    audience: [],
+    industries: ['restaurants-takeaways', 'cafes-coffee-shops', 'pubs-bars'],
+    service: 'online-visibility',
+    takeaways: [
+      'Display at premises is a legal requirement in Wales and Northern Ireland, and voluntary in England.',
+      'Use the FSA’s official online rating badge or code — not the window sticker artwork.',
+      'Customers increasingly check ratings before ordering online.',
+      'Show allergen information clearly alongside your online menu.',
+    ],
+    body: `
+<p>The Food Hygiene Rating Scheme (FHRS) is run by the Food Standards Agency with local authorities across England, Wales and Northern Ireland. If you sell food online — or just publish a menu — your rating is a powerful trust signal.</p>
+
+<h2>What the law says</h2>
+<p>According to the FSA, the scheme is set out in law in Wales and Northern Ireland, where businesses must display their rating sticker at their premises. In England, displaying the sticker is voluntary but strongly encouraged.</p>
+
+<h2>How to display your rating online</h2>
+<p>The FSA provides official online rating images and code for websites. Its guidance says to use these for online display rather than the window sticker artwork. If you’re registered but awaiting inspection, there are official “awaiting inspection” or “rating awaited” versions.</p>
+
+<h2>Why it helps your business</h2>
+<p>FSA research shows strong consumer support for businesses with online ordering showing their rating where customers can see it before they order. Displaying a good rating on your own ordering site is a simple way to build trust — and a reason to order direct rather than through an app.</p>
+
+<h2>Don’t forget allergens</h2>
+<p>Food businesses must provide allergen information. Make it easy to find on your online menu and ordering pages, and give customers a clear way to ask questions.</p>
+
+<div class="callout">See our websites for <a href="/industries/restaurants-takeaways">restaurants & takeaways</a> and <a href="/industries/cafes-coffee-shops">cafés</a>.</div>
+
+${src([
+  ['FSA — Food hygiene ratings: find out more', 'https://www.food.gov.uk/multimedia/hygiene-rating-schemes/ratings-find-out-more-en/fhrs'],
+  ['GOV.UK — FHRS: displaying your rating', 'https://www.gov.uk/government/publications/fhrs-displaying-your-rating/fhrs-displaying-your-rating'],
+  ['FSA — Food and You 2: attitudes toward display of ratings', 'https://www.food.gov.uk/research/food-and-you-2-fhrs-wave-8-chapter-4-attitudes-toward-display-of-fhrs-ratings'],
+])}`,
+  },
+);

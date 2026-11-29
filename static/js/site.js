@@ -298,7 +298,7 @@
       const [n, det] = cfg.newLead; const b = d.createElement('button'); b.type = 'button'; b.className = 'crm-card';
       b.innerHTML = `<b>${n}</b><small>${det}</small><span class="crm-next">Move on →</span>`;
       place(b, 0, true);
-      say(`<b>New ${cfg.kind === 'candidate' ? 'application' : 'enquiry'}:</b> ${n}`, 'mv');
+      say(`<b>New ${{ candidate: 'application', job: 'booking' }[cfg.kind] || 'enquiry'}:</b> ${n}`, 'mv');
       setTimeout(() => say(`${icoCheck} ${cfg.flow0}`, 'ok'), reduce ? 0 : 300);
       setTimeout(() => say(`${icoCheck} ${cfg.acts[0]}`, 'ok'), reduce ? 0 : 650);
       tell(0, n);
@@ -349,6 +349,8 @@
     if (area && !msg.value) msg.value = `Hi, I run a business in ${area.charAt(0).toUpperCase() + area.slice(1)} and I’d like to talk about…`;
     const forWho = { consultant: 'a consultant / adviser', 'business-consultants': 'a business consultant', 'recruitment-consultants': 'a recruitment consultant', 'mortgage-advisers': 'a mortgage adviser', 'insurance-brokers': 'an insurance broker', 'financial-advisers': 'a financial adviser', 'accountants-bookkeepers': 'an accountant / bookkeeper', 'hr-consultants': 'an HR consultant', 'marketing-consultants': 'a marketing consultant', 'estate-letting-agents': 'an estate / letting agent', 'health-safety-consultants': 'a health & safety consultant', photographers: 'a photographer', 'musicians-djs': 'a musician / DJ', 'hair-beauty': 'in hair & beauty', tradespeople: 'a tradesperson', 'personal-trainers-coaches': 'a personal trainer / coach', creatives: 'a freelance creative', 'events-weddings': 'an event / wedding supplier' }[params.get('for')];
     if (forWho && !msg.value) { msg.value = /consult|advis|agent|broker|accountant/.test(forWho) ? `Hi, I’m ${forWho} and I’m interested in a website and CRM that…` : `Hi, I’m ${forWho} and I’m looking for a website that…`; const c = form.querySelector('input[name=services][value="digital-infrastructure"]'); c && (c.checked = true); }
+    const ind = params.get('industry');
+    if (ind && !msg.value) { const hit = (CFG.search || []).find((r) => r[1] === '/industries/' + ind); if (hit) msg.value = `Hi, our business is in ${hit[0].toLowerCase()} and we’re interested in…`; }
     const pkg = params.get('package');
     if (pkg && !msg.value) msg.value = `Hi, I’m interested in the ${pkg.charAt(0).toUpperCase() + pkg.slice(1)} package. My business is…`;
     const req = ['name', 'email', 'message', 'consent'];

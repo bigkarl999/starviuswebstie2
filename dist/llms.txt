@@ -32,6 +32,49 @@
 - [Health & safety and compliance consultants](https://starvius.co.uk/consultants/health-safety-consultants): Websites and CRMs for UK health and safety, fire risk and ISO compliance consultants: audit booking, renewal reminders, document tracking and client portals.
 - [Recruitment systems / ATS](https://starvius.co.uk/recruitment-systems): Bespoke recruitment and applicant tracking systems built around your hiring pipeline: vacancy approval, quick apply, screening, interviews, offers and onboarding — with great candidate experience.
 
+## Industries
+### Automotive
+- [Car washes & valeting](https://starvius.co.uk/industries/car-washes-valeting): Websites, online booking, memberships and loyalty for UK hand car washes, valeting and detailing businesses — including mobile valeters. Fill quiet days automatically.
+- [Garages & mechanics](https://starvius.co.uk/industries/garages-mechanics): Websites and booking systems for independent garages, mechanics and mobile mechanics: online repair and service booking, quote requests, job tracking and reminders.
+- [MOT test centres](https://starvius.co.uk/industries/mot-centres): Websites and booking systems for UK MOT test centres: online MOT booking by slot, automatic reminders, retest handling and service upsells. Fill your testing bay every day.
+- [Car service centres](https://starvius.co.uk/industries/car-servicing-centres): Websites for car servicing centres: fixed-price service menus, book-by-registration, service plans, collection and delivery, and reminders that bring every car back.
+- [Tyre centres](https://starvius.co.uk/industries/tyre-centres): Websites for independent tyre centres and mobile tyre fitters: search by size or reg, online fitting booking, stock integration and seasonal reminders.
+- [Bodyshops & accident repair](https://starvius.co.uk/industries/bodyshops-accident-repair): Websites for bodyshops, smart repair and accident repair centres: photo-based estimates, insurance claim guidance, repair tracking and before-and-after galleries.
+- [Used car dealers](https://starvius.co.uk/industries/car-dealers): Websites for independent used car dealers: stock synced from your feed, finance enquiries with compliant wording, part-exchange valuations, test drive booking and lead tracking.
+- [Driving schools & instructors](https://starvius.co.uk/industries/driving-schools): Websites and booking systems for driving instructors and schools: lesson booking, block packages, pupil progress tracking, waiting lists and test date reminders.
+### Home services & trades
+- [Plumbers & heating engineers](https://starvius.co.uk/industries/plumbers-heating-engineers): Websites for UK plumbers and gas/heating engineers: emergency call-outs, boiler quote forms, servicing reminders, Gas Safe trust signals and local SEO.
+- [Electricians](https://starvius.co.uk/industries/electricians): Websites for UK electricians: quote forms for rewires, EV chargers, solar and EICRs, landlord certificate reminders, accreditation badges and local SEO.
+- [Builders & construction](https://starvius.co.uk/industries/builders-construction): Websites for builders and construction firms: project portfolios, detailed quote requests, project timelines, client updates and trust signals that win bigger jobs.
+- [Roofers](https://starvius.co.uk/industries/roofers): Websites for roofing contractors: emergency leak requests, photo quotes, drone/inspection reports, guarantees and storm-season visibility.
+- [Landscapers & gardeners](https://starvius.co.uk/industries/landscapers-gardeners): Websites for landscapers, garden designers and maintenance gardeners: project galleries, design enquiries, recurring maintenance rounds and seasonal reminders.
+- [Cleaning companies](https://starvius.co.uk/industries/cleaning-companies): Websites and booking systems for domestic and commercial cleaning companies: instant quotes, recurring bookings, staff scheduling, checklists and automatic billing.
+- [Painters & decorators](https://starvius.co.uk/industries/painters-decorators): Websites for painters and decorators: room-by-room quote forms, colour consultations, project galleries, booking calendars and review collection.
+- [Locksmiths](https://starvius.co.uk/industries/locksmiths): Websites for locksmiths: emergency call-out buttons, transparent pricing, coverage maps, security upgrade quotes and local search optimisation.
+- [Removals & storage](https://starvius.co.uk/industries/removals-storage): Websites for removals and self-storage firms: online inventory quotes, survey booking, move-day scheduling, storage unit availability and recurring billing.
+### Food & hospitality
+- [Restaurants & takeaways](https://starvius.co.uk/industries/restaurants-takeaways): Websites for restaurants and takeaways: commission-free online ordering, table bookings, menus with allergen info, loyalty and POS integration.
+- [Cafés & coffee shops](https://starvius.co.uk/industries/cafes-coffee-shops): Websites for cafés and coffee shops: order-ahead click and collect, digital loyalty, catering orders, events and POS integration.
+- [Pubs & bars](https://starvius.co.uk/industries/pubs-bars): Websites for pubs and bars: table and function room bookings, events and live music listings, sports fixtures, food menus and pre-orders for parties.
+- [Hotels, B&Bs & guest houses](https://starvius.co.uk/industries/hotels-guest-houses): Websites for independent hotels, B&Bs and guest houses: direct booking engines, room galleries, local guides, upsells and pre-arrival automation.
+### Health, beauty & care
+- [Dental practices](https://starvius.co.uk/industries/dental-practices): Websites for dental practices: online booking, treatment pages, finance enquiries, new patient forms and CQC rating display.
+- [Physio, chiro & osteo clinics](https://starvius.co.uk/industries/physio-chiro-clinics): Websites for physio, chiropractic, osteopathy and sports therapy clinics: online booking, condition pages, insurer information, intake forms and rebooking reminders.
+- [Aesthetics & beauty clinics](https://starvius.co.uk/industries/aesthetics-clinics): Websites for aesthetics, skin and beauty clinics: consultation-led booking, treatment pages that follow advertising rules, consent forms, deposits and aftercare.
+- [Gyms & fitness studios](https://starvius.co.uk/industries/gyms-fitness-studios): Websites for independent gyms, boxing clubs, yoga and Pilates studios: online memberships, class timetables and booking, free trials and retention automation.
+- [Care homes & home care agencies](https://starvius.co.uk/industries/care-providers): Websites for care homes and domiciliary care agencies: family enquiries, virtual tours, care recruitment, CQC rating display and enquiry tracking.
+### Pets, childcare & education
+- [Dog groomers, walkers & pet care](https://starvius.co.uk/industries/pet-services): Websites and booking systems for dog groomers, dog walkers, daycare and pet sitters: online booking, pet profiles, vaccination records, recurring walks and reminders.
+- [Nurseries & childcare](https://starvius.co.uk/industries/nurseries-childcare): Websites for nurseries, pre-schools and childminders: show-round booking, waiting lists, funded hours information, Ofsted reports and parent communication.
+### Industrial & logistics
+- [Manufacturers & engineering firms](https://starvius.co.uk/industries/manufacturers-engineering): B2B websites and systems for manufacturers, fabricators and engineering firms: capability pages, RFQ forms with drawings, quote pipelines, production tracking and dashboards.
+- [Couriers, hauliers & logistics](https://starvius.co.uk/industries/logistics-couriers): Websites and systems for couriers, hauliers and logistics businesses: instant quotes, job booking, driver allocation, tracking updates and proof of delivery.
+- [Wholesalers & distributors](https://starvius.co.uk/industries/wholesale-distributors): B2B trade ordering portals for wholesalers and distributors: customer-specific pricing, quick reorder, stock visibility, credit accounts and sales rep tools.
+### Community & non-profit
+- [Churches & faith groups](https://starvius.co.uk/industries/churches-faith-groups): Websites and systems for churches and faith groups: service times, sermons, live streaming, giving, events, volunteer rotas and room bookings.
+- [Charities & non-profits](https://starvius.co.uk/industries/charities): Websites and systems for UK charities and non-profits: donations and Gift Aid, volunteer sign-up, events, impact reporting and supporter CRM.
+- [Sports clubs](https://starvius.co.uk/industries/sports-clubs): Websites and systems for grassroots and amateur sports clubs: memberships and subs, fixtures and results, team pages, sponsors and volunteer coordination.
+
 ## Guides
 - [How much does a website cost in the UK? (2026 guide)](https://starvius.co.uk/guides/how-much-does-a-website-cost-uk): Realistic 2026 UK website prices for freelancers and small businesses — DIY builders, freelancers and agencies compared, plus the running costs people forget.
 - [What should a photography portfolio website include?](https://starvius.co.uk/guides/photography-portfolio-website): A practical checklist for photographers and creatives: galleries, about page, packages, reviews, enquiry forms, speed and SEO — everything that turns visitors into bookings.
@@ -44,6 +87,10 @@
 - [Applicant tracking systems: what to look for (and why candidate experience matters)](https://starvius.co.uk/guides/applicant-tracking-system-guide): What an applicant tracking system does, the features that matter, why short applications win, and when a bespoke recruitment system beats an off-the-shelf ATS.
 - [Recruitment agency CRM vs ATS: what’s the difference and what do you need?](https://starvius.co.uk/guides/recruitment-agency-crm-vs-ats): The difference between a recruitment CRM and an ATS, why agencies need both connected, and how to handle consent and record-keeping under the Conduct Regulations.
 - [Letting agent website requirements: fees, schemes and what to publish](https://starvius.co.uk/guides/letting-agent-website-requirements): What UK letting agents must publish on their website — relevant fees, redress scheme and client money protection details — plus what makes an agency site win valuations.
+- [How garages and MOT centres win repeat bookings](https://starvius.co.uk/guides/garage-mot-repeat-business): MOT fees are capped, so growth comes from full diaries and repeat customers. Practical ways garages use online booking, early reminders and follow-up to keep cars coming back.
+- [Car dealer websites and finance: what the FCA rules mean for you](https://starvius.co.uk/guides/car-dealer-website-finance-rules): A practical guide for independent car dealers promoting finance online: when a representative example is needed, credit broker statements and common website mistakes.
+- [Healthcare and aesthetics websites: CQC ratings and advertising rules](https://starvius.co.uk/guides/healthcare-website-compliance): What dental practices, care providers and aesthetics clinics need to know about displaying CQC ratings online and advertising prescription-only treatments such as Botox.
+- [Food hygiene ratings online: should your website show yours?](https://starvius.co.uk/guides/food-hygiene-rating-online): Where display of food hygiene ratings is a legal requirement, how to show your rating online properly, and why it helps restaurants, takeaways and cafés win direct orders.
 
 ## Company
 - [About](https://starvius.co.uk/about-us)

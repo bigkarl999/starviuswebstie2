@@ -6,6 +6,7 @@ import { icon } from './icons.mjs';
 import { audiences, audiencePath, audienceHub, packages } from './audiences.mjs';
 import { guides, guidePath } from './guides.mjs';
 import { consultants, consultantPath, consultantHub, recruitment as RS } from './consultants.mjs';
+import { industries, industryPath, industryHub, categories, catOf } from './industries.mjs';
 import { esc, eyebrow, faqBlock, ctaBand, pageHero, crumbs, faqSchema } from './layout.mjs';
 
 const arrow = icon('arrow', 18);
@@ -210,7 +211,12 @@ export function home() {
     <div class="sec-head sec-head-row reveal"><div>${eyebrow('Consultants & advisers')}<h2>A website that wins clients. <span class="grad">A CRM that keeps them.</span></h2></div><a class="btn btn-ghost btn-sm" href="${consultantHub.path}">Website + CRM for consultants ${icon('arrow', 16)}</a></div>
     <div class="aud-strip reveal">${consultants.map((c) => `<a href="${consultantPath(c)}" style="--ac:${c.accent}">${icon(c.icon, 18)}<span>${esc(c.short)}</span></a>`).join('')}<a href="${RS.path}" style="--ac:#7B8CFF">${icon('building', 18)}<span>Recruitment systems</span></a></div>
   </div></section>`;
-  return hero + marquee + finder() + problem + svcs + freelancers + advisers + automationDemo() + work + calculator() + who + process + why + guideTeaser + faqBlock(faqs) + ctaBand();
+  const inds = `<section class="section aud-sec"><div class="wrap">
+    <div class="sec-head sec-head-row reveal"><div>${eyebrow('Industries')}<h2>Whatever you do, <span class="grad">we know how it works.</span></h2></div><a class="btn btn-ghost btn-sm" href="${industryHub.path}">All ${industries.length} industries ${icon('arrow', 16)}</a></div>
+    <nav class="ind-jump reveal" aria-label="Industries">${categories.map((c) => `<a href="${industryHub.path}#${c.id}" style="--ac:${c.accent}">${icon(c.icon, 18)}<span>${esc(c.name)}</span><small>${industries.filter((x) => x.cat === c.id).length}</small></a>`).join('')}</nav>
+    <div class="aud-strip reveal" style="margin-top:14px">${['car-washes-valeting', 'garages-mechanics', 'mot-centres', 'restaurants-takeaways', 'dental-practices', 'plumbers-heating-engineers', 'cleaning-companies', 'logistics-couriers'].map((id) => industries.find((x) => x.id === id)).map((x) => `<a href="${industryPath(x)}" style="--ac:${catOf(x).accent}">${icon(x.icon, 18)}<span>${esc(x.short)}</span></a>`).join('')}</div>
+  </div></section>`;
+  return hero + marquee + finder() + problem + svcs + inds + freelancers + advisers + automationDemo() + work + calculator() + who + process + why + guideTeaser + faqBlock(faqs) + ctaBand();
 }
 
 // ── SERVICES INDEX ──────────────────────────────────────────
@@ -444,6 +450,7 @@ export function townPage(t) {
     <div class="reveal"><ul class="benefits col">${['Deep understanding of the South Yorkshire business landscape', `Face-to-face consultations available in ${t.name}`, 'Tailored solutions for retail, service and community sectors', 'Clear, practical business technology advice in plain English'].map((b) => `<span>${icon('check', 16)}${b}</span>`).join('')}</ul>
     <h3 class="sub-h">Also serving</h3><ul class="chips">${t.nearby.map((n) => `<li>${n}</li>`).join('')}</ul>
     <h3 class="sub-h">Other areas</h3><p class="area-links">${others.map((o) => `<a class="link" href="${townPath(o)}">${o.name} ${icon('arrow', 14)}</a>`).join('')}<a class="link" href="/south-yorkshire">All of South Yorkshire ${icon('arrow', 14)}</a></p>
+    <h3 class="sub-h">Industries we serve in ${t.name}</h3><p class="area-links">${['garages-mechanics', 'car-washes-valeting', 'restaurants-takeaways', 'cleaning-companies'].map((id) => industries.find((x) => x.id === id)).map((x) => `<a class="link" href="${industryPath(x)}">${esc(x.short)} ${icon('arrow', 14)}</a>`).join('')}<a class="link" href="${industryHub.path}">All industries ${icon('arrow', 14)}</a></p>
     <h3 class="sub-h">Freelancers in ${t.name}</h3><p class="area-links">${audiences.slice(0, 4).map((a) => `<a class="link" href="${audiencePath(a)}">${esc(a.short)} ${icon('arrow', 14)}</a>`).join('')}</p></div></div></section>
   ${faqBlock([[`Do you visit businesses in ${t.name}?`, `Yes. We’re based in South Yorkshire and face-to-face consultations in ${t.name} can be arranged. Plenty of work can also be done remotely if that suits you better.`], ...faqs.slice(1, 4)])}
   ${ctaBand(`Let’s talk about your ${t.name} <span class="grad">business.</span>`)}`;
@@ -558,6 +565,7 @@ export function audiencePage(a) {
   ${packagesBlock()}
   ${g ? `<section class="section"><div class="wrap"><div class="sec-head reveal">${eyebrow('Free guide')}<h2>Read this <span class="grad">first.</span></h2></div><div class="guide-grid one">${guideCard(g, 0)}</div></div></section>` : ''}
   ${faqBlock([...a.faqs, ['How much does it cost?', 'Every project gets a fixed, written quote after a free consultation. See our packages above or read our guide to UK website costs.']])}
+  ${a.id === 'tradespeople' ? `<section class="section"><div class="wrap"><div class="sec-head reveal">${eyebrow('Your trade')}<h2>Pages for <span class="grad">your trade.</span></h2></div><div class="aud-grid">${industries.filter((y) => y.cat === 'home').map(industryCard).join('')}</div></div></section>` : ''}
   <section class="section rel-sec"><div class="wrap"><div class="sec-head reveal">${eyebrow('We also help')}<h2>Other <span class="grad">freelancers.</span></h2></div><div class="aud-grid three">${others.map(audienceCard).join('')}</div></div></section>
   ${ctaBand(`Let’s build your <span class="grad">${esc(a.short.toLowerCase())} website.</span>`)}`;
 }
@@ -604,7 +612,7 @@ export function guidePage(g) {
       ${g.body}
     </article>
     <aside class="article-side"><div class="side-card" data-spot><p class="eyebrow"><span class="eb-dot"></span>Need a hand?</p><h3>Free, no-pressure consultation</h3><p>Tell us what you need and get a fixed quote — no jargon.</p><a class="btn btn-primary btn-block" href="/contact">Talk to us ${icon('arrow', 16)}</a></div>
-      ${auds.length || (g.consultants || []).length ? `<div class="side-card"><h3>Built for</h3><ul class="side-links">${auds.map((a) => `<li><a href="${audiencePath(a)}">${icon(a.icon, 16)}${esc(a.name)}</a></li>`).join('')}${(g.consultants || []).map((id) => consultants.find((c) => c.id === id)).filter(Boolean).map((c) => `<li><a href="${consultantPath(c)}">${icon(c.icon, 16)}${esc(c.name)}</a></li>`).join('')}${/recruit|applicant/.test(g.id) ? `<li><a href="${RS.path}">${icon('user', 16)}Recruitment systems</a></li>` : ''}</ul></div>` : ''}
+      ${auds.length || (g.consultants || []).length || (g.industries || []).length ? `<div class="side-card"><h3>Built for</h3><ul class="side-links">${auds.map((a) => `<li><a href="${audiencePath(a)}">${icon(a.icon, 16)}${esc(a.name)}</a></li>`).join('')}${(g.consultants || []).map((id) => consultants.find((c) => c.id === id)).filter(Boolean).map((c) => `<li><a href="${consultantPath(c)}">${icon(c.icon, 16)}${esc(c.name)}</a></li>`).join('')}${/recruit|applicant/.test(g.id) ? `<li><a href="${RS.path}">${icon('user', 16)}Recruitment systems</a></li>` : ''}${(g.industries || []).map((id) => industries.find((x) => x.id === id)).filter(Boolean).map((x) => `<li><a href="${industryPath(x)}">${icon(x.icon, 16)}${esc(x.name)}</a></li>`).join('')}</ul></div>` : ''}
     </aside>
   </div></section>
   <section class="section"><div class="wrap"><div class="sec-head reveal">${eyebrow('Keep reading')}<h2>More <span class="grad">guides.</span></h2></div><div class="guide-grid">${more.map(guideCard).join('')}</div></div></section>
@@ -623,7 +631,7 @@ export function regionHub() {
     <div class="who-grid">${towns.map((t, i) => `<a class="who reveal" data-spot href="${townPath(t)}" style="--d:${i * 70}ms"><span class="who-ico">${icon('pin', 24)}</span><h3>${t.name}</h3><p>${esc(t.focus.map(([n]) => n).join(' · '))}</p><span class="link">Explore ${icon('arrow', 14)}</span></a>`).join('')}</div></div></section>
   <section class="section"><div class="wrap split"><div class="split-intro reveal">${eyebrow('What we do locally')}<h2>One partner for <span class="grad">every system.</span></h2></div>
     <div class="reveal"><p class="big-p">Websites, online shops, booking systems, POS and stock, automation, AI and local SEO — set up properly and explained in plain English.</p>
-    <ul class="chips">${services.map((s) => `<li><a href="${servicePath(s)}">${esc(s.name)}</a></li>`).join('')}<li><a href="${retailPath}">Retail & grocery</a></li><li><a href="${audienceHub.path}">Freelancer websites</a></li><li><a href="${consultantHub.path}">Consultant CRMs</a></li><li><a href="${RS.path}">Recruitment systems</a></li></ul></div></div></section>
+    <ul class="chips">${services.map((s) => `<li><a href="${servicePath(s)}">${esc(s.name)}</a></li>`).join('')}<li><a href="${retailPath}">Retail & grocery</a></li><li><a href="${audienceHub.path}">Freelancer websites</a></li><li><a href="${consultantHub.path}">Consultant CRMs</a></li><li><a href="${RS.path}">Recruitment systems</a></li><li><a href="${industryHub.path}">All industries</a></li></ul></div></div></section>
   <section class="section"><div class="wrap"><div class="sec-head reveal">${eyebrow('Local work')}<h2>Proof, <span class="grad">right here.</span></h2></div><div class="proj-grid one">${projectCard(projects[0], 0)}</div></div></section>
   ${ctaBand('Let’s talk about your <span class="grad">South Yorkshire business.</span>')}`;
 }
@@ -639,12 +647,12 @@ export function crmDemo({ title, stages, leads, newLead, flow, candidate = false
   const acts = stages.map((st, i) => (i === 0 ? flow[1] || 'Instant acknowledgement sent' : `${st}: ${['next step scheduled and owner notified', 'reminder set if nothing happens in 3 days', 'contact updated automatically', 'task created for you'][i % 4]}`));
   const cfg = { stages, acts, newLead, flow0: flow[0], msgs: candidate ? msgs : null, kind };
   return `<div class="crm reveal${candidate ? ' crm-cand' : ''}" data-crm="${esc(JSON.stringify(cfg))}">
-    <div class="crm-head"><span>${icon('connect', 16)} ${esc(title)}</span><button type="button" class="btn btn-primary btn-sm" data-crm-new>${icon('plus', 14)} New ${kind === 'candidate' ? 'application' : 'enquiry'}</button></div>
+    <div class="crm-head"><span>${icon('connect', 16)} ${esc(title)}</span><button type="button" class="btn btn-primary btn-sm" data-crm-new>${icon('plus', 14)} New ${{ candidate: 'application', job: 'booking' }[kind] || 'enquiry'}</button></div>
     <div class="crm-body">
       <div class="crm-board" role="list">${stages.map((st, i) => `<div class="crm-col" data-col="${i}" role="listitem"><div class="crm-col-h"><b>${esc(st)}</b><span data-count>0</span></div><div class="crm-cards">${leads.filter((l) => l[2] === i).map(([n, d]) => `<button type="button" class="crm-card" data-stage="${i}"><b>${esc(n)}</b><small>${esc(d)}</small><span class="crm-next">Move on ${icon('arrow', 12)}</span></button>`).join('')}</div></div>`).join('')}</div>
       <div class="crm-side">
         ${candidate ? `<div class="phone" aria-live="polite"><div class="phone-top"><span></span></div><p class="phone-label">What the candidate sees</p><div class="phone-msgs" data-cand><div class="pm pm-sys">Messages appear here as the candidate moves through your pipeline.</div></div></div>` : ''}
-        <div class="crm-log-wrap"><p class="crm-log-h">${icon('bolt', 14)} Automation log</p><ol class="crm-log" data-crm-log aria-live="polite"><li class="muted">Click a card to move it on, or add a new ${kind === 'candidate' ? 'application' : 'enquiry'}.</li></ol></div>
+        <div class="crm-log-wrap"><p class="crm-log-h">${icon('bolt', 14)} Automation log</p><ol class="crm-log" data-crm-log aria-live="polite"><li class="muted">Click a card to move it on, or add a new ${{ candidate: 'application', job: 'booking' }[kind] || 'enquiry'}.</li></ol></div>
       </div>
     </div>
   </div>`;
@@ -752,4 +760,74 @@ export function recruitmentPage() {
   <section class="section process-sec"><div class="wrap split"><div class="split-intro reveal sticky">${eyebrow('Process')}<h2>From whiteboard <span class="grad">to live system.</span></h2></div>${stepsList(R2.process)}</div></section>
   <section class="section"><div class="wrap"><div class="sec-head reveal">${eyebrow('Free guides')}<h2>Learn more about <span class="grad">recruitment tech.</span></h2></div><div class="guide-grid">${guides.filter((x) => ['applicant-tracking-system-guide', 'recruitment-agency-crm-vs-ats', 'what-is-a-crm-for-consultants'].includes(x.id)).map(guideCard).join('')}</div></div></section>
   ${faqBlock(R2.faqs)}${ctaBand('Let’s map your <span class="grad">hiring pipeline.</span>')}`;
+}
+
+
+// ═════════════════════════════════════════════════════════
+//  INDUSTRIES
+// ═════════════════════════════════════════════════════════
+function industryCard(x, i) {
+  const c = catOf(x);
+  return `<a class="aud-card ind-card reveal" data-spot href="${industryPath(x)}" style="--d:${(i % 4) * 60}ms;--ac:${c.accent}">
+    <span class="aud-ico">${icon(x.icon, 22)}</span><h3>${esc(x.name)}</h3><p>${esc(x.flow[0])}…</p>
+    <span class="svc-go">See how ${icon('arrowUp', 16)}</span></a>`;
+}
+
+export function industriesHubPage() {
+  return pageHero({
+    trail: [['Industries']],
+    eb: 'Industries we serve',
+    h1: 'Built for <span class="grad">how your industry works.</span>',
+    lede: 'A car wash, a dental practice and a haulier need very different websites and systems. Pick your industry to see what we’d build — including a live demo of your day-to-day workflow.',
+    actions: `<a class="btn btn-primary magnetic" href="/contact">Book a free consultation ${arrow}</a><a class="btn btn-ghost" href="#automotive">Jump to automotive</a>`,
+  }) + `
+  <section class="section ind-jump-sec"><div class="wrap"><nav class="ind-jump reveal" aria-label="Industry categories">${categories.map((c) => `<a href="#${c.id}" style="--ac:${c.accent}">${icon(c.icon, 18)}<span>${esc(c.name)}</span><small>${industries.filter((x) => x.cat === c.id).length}</small></a>`).join('')}<a href="${retailPath}" style="--ac:#00D4FF">${icon('cart', 18)}<span>Retail & grocery</span><small>★</small></a></nav></div></section>
+  ${categories.map((c) => `<section class="section ind-cat" id="${c.id}"><div class="wrap">
+    <div class="sec-head sec-head-row reveal"><div>${eyebrow(esc(c.name))}<h2>${esc(c.name)}</h2><p class="lede-sm">${esc(c.blurb)}</p></div></div>
+    <div class="aud-grid">${industries.filter((x) => x.cat === c.id).map(industryCard).join('')}${c.id === 'home' ? `<a class="aud-card reveal" data-spot href="/websites-for/tradespeople" style="--ac:${c.accent}"><span class="aud-ico">${icon('tool', 22)}</span><h3>Other trades</h3><p>Our general guide to tradesperson websites…</p><span class="svc-go">See how ${icon('arrowUp', 16)}</span></a>` : ''}</div>
+  </div></section>`).join('')}
+  <section class="section"><div class="wrap split"><div class="split-intro reveal">${eyebrow('Not listed?')}<h2>Your industry <span class="grad">isn’t here?</span></h2></div>
+    <div class="reveal"><p class="big-p">We work with businesses of every kind. The approach is always the same: understand how work flows through your business, then build the website and systems around it.</p><div class="actions"><a class="btn btn-primary" href="/contact">Tell us about your business ${arrow}</a><a class="btn btn-ghost" href="${audienceHub.path}">Freelancers</a><a class="btn btn-ghost" href="${consultantHub.path}">Consultants</a></div></div></div></section>
+  ${ctaBand()}`;
+}
+
+export function industryFaqs(x) { return [...x.faqs, ['How much does it cost?', 'Every project gets a fixed, written quote after a free consultation — a website, booking or business systems, or all of them connected.']]; }
+
+export function industryPage(x) {
+  const c = catOf(x);
+  const siblings = industries.filter((y) => y.cat === x.cat && y.id !== x.id).slice(0, 3);
+  const g = x.guide ? guides.find((y) => y.id === x.guide) : null;
+  const proj = x.project ? projects.find((p) => p.id === x.project) : null;
+  const card = { ...x, accent: c.accent };
+  return pageHero({
+    trail: [['Industries', industryHub.path], [c.name, industryHub.path + '#' + c.id], [x.name]],
+    eb: 'Websites & systems for ' + x.short.toLowerCase(),
+    h1: x.h1,
+    lede: esc(x.lede),
+    actions: `<a class="btn btn-primary magnetic" href="/contact?industry=${x.id}">Get a free consultation ${arrow}</a><a class="btn btn-ghost" href="#workflow">${icon('play', 16)} See it working</a>`,
+    aside: flowCard(card),
+  }) + `
+  <section class="section"><div class="wrap split">
+    <div class="split-intro reveal">${eyebrow('Sound familiar?')}<h2>What’s costing you <span class="grad">customers.</span></h2></div>
+    <ul class="pain-list reveal">${x.pains.map((p) => `<li data-spot>${icon('bolt', 18)}<span>${esc(p)}</span></li>`).join('')}</ul>
+  </div></section>
+  <section class="section"><div class="wrap"><div class="sec-head reveal">${eyebrow('Your website')}<h2>What a great ${esc(x.short.toLowerCase())} website <span class="grad">needs.</span></h2></div>
+    <div class="inc-grid three">${x.needs.map(([n, d], i) => `<div class="inc reveal" data-spot style="--d:${(i % 3) * 70}ms"><span class="inc-n">0${i + 1}</span><h3>${esc(n)}</h3><p>${esc(d)}</p></div>`).join('')}</div></div></section>
+  <section class="section"><div class="wrap"><div class="sec-head reveal">${eyebrow('Behind the scenes')}<h2>The systems that <span class="grad">run your day.</span></h2></div>
+    <div class="why-grid four">${x.systems.map(([n, d], i) => `<div class="why reveal" data-spot style="--d:${i * 60}ms"><span class="why-ico">${icon(['calendar', 'connect', 'bolt', 'pulse'][i % 4], 22)}</span><h3>${esc(n)}</h3><p>${esc(d)}</p></div>`).join('')}</div></div></section>
+  <section class="section crm-sec" id="workflow"><div class="wrap">
+    <div class="sec-head reveal">${eyebrow('Live demo')}<h2>Your workflow, <span class="grad">running itself.</span></h2><p class="lede-sm">A typical day for ${esc(x.short.toLowerCase())}. Click a card to move it to the next stage, or add a new booking — and watch the automations kick in.</p></div>
+    ${crmDemo({ title: x.id + '.workflow', stages: x.stages, leads: x.leads, newLead: x.newLead, flow: x.flow, kind: 'job' })}
+  </div></section>
+  <section class="section"><div class="wrap split">
+    <div class="split-intro reveal sticky">${eyebrow('Customer journey')}<h2>Every customer, <span class="grad">looked after.</span></h2></div>
+    <div class="reveal">${stepsList(x.flow.map((f, i) => [['Book', 'Confirm', 'Update', 'Complete', 'Return'][i] || 'Step', f]))}
+      <h3 class="sub-h">Automations we typically set up</h3><ul class="chips">${x.automations.map((a) => `<li>${esc(a)}</li>`).join('')}</ul></div>
+  </div></section>
+  ${x.compliance ? `<section class="section"><div class="wrap"><div class="comp reveal" data-spot><div><span class="comp-ico">${icon('shield', 26)}</span>${eyebrow('Rules to know')}<h2>Built to <span class="grad">the rules.</span></h2></div><div><ul>${x.compliance.map((y) => `<li>${icon('check', 16)}<span>${esc(y)}</span></li>`).join('')}</ul><p class="muted comp-note">Practical guidance, not legal advice — we build the structure, and you or your adviser approve final wording.${g ? ` <a class="link" href="${guidePath(g)}">Read the full guide ${icon('arrow', 14)}</a>` : ''}</p></div></div></div></section>` : ''}
+  ${proj ? `<section class="section"><div class="wrap"><div class="sec-head reveal">${eyebrow('Our work')}<h2>Done it <span class="grad">before.</span></h2></div><div class="proj-grid one">${projectCard(proj, 0)}</div></div></section>` : ''}
+  ${g ? `<section class="section"><div class="wrap"><div class="sec-head reveal">${eyebrow('Free guide')}<h2>Worth a <span class="grad">read.</span></h2></div><div class="guide-grid one">${guideCard(g, 0)}</div></div></section>` : ''}
+  ${faqBlock(industryFaqs(x))}
+  ${siblings.length ? `<section class="section rel-sec"><div class="wrap"><div class="sec-head reveal">${eyebrow(esc(c.name))}<h2>Related <span class="grad">industries.</span></h2></div><div class="aud-grid three">${siblings.map(industryCard).join('')}</div></div></section>` : ''}
+  ${ctaBand(`Let’s build your <span class="grad">${esc(x.short.toLowerCase())} website.</span>`)}`;
 }
