@@ -269,6 +269,43 @@
     draw(); addEventListener('resize', draw);
   }
 
+
+  /* ── CRM / ATS pipeline demo ─────────────────────────── */
+  $$('[data-crm]').forEach((crm) => {
+    let cfg; try { cfg = JSON.parse(crm.dataset.crm); } catch (e) { return; }
+    const log = $('[data-crm-log]', crm), cand = $('[data-cand]', crm), cols = $$('.crm-col', crm), last = cfg.stages.length - 1;
+    const time = () => new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
+    const count = () => cols.forEach((c) => ($('[data-count]', c).textContent = $$('.crm-card', c).length));
+    const say = (html, cls = '') => { const m = $('.muted', log); m && m.remove(); const li = d.createElement('li'); li.className = cls; li.innerHTML = `<span>${time()}</span> ${html}`; log.prepend(li); while (log.children.length > 7) log.lastChild.remove(); };
+    const tell = (i, name) => { if (!cand || !cfg.msgs) return; const s0 = $('.pm-sys', cand); s0 && s0.remove(); const b = d.createElement('div'); b.className = 'pm'; b.innerHTML = `<small>${name.split(' ')[0]}, ${time()}</small>${cfg.msgs[i] || ''}`; cand.append(b); while (cand.children.length > 4) cand.firstChild.remove(); cand.scrollTop = cand.scrollHeight; };
+    const place = (card, i, animate) => {
+      card.dataset.stage = i; $('.crm-cards', cols[i]).prepend(card);
+      card.classList.toggle('won', i === last);
+      if (animate && !reduce) { card.classList.remove('pop'); void card.offsetWidth; card.classList.add('pop'); }
+      count();
+    };
+    const move = (card) => {
+      const i = +card.dataset.stage, name = $('b', card).textContent;
+      if (i >= last) { say(`<b>${name}</b> is complete — moved to reporting.`, 'ok'); card.classList.add('done-out'); setTimeout(() => { card.remove(); count(); }, reduce ? 0 : 350); return; }
+      place(card, i + 1, true);
+      say(`<b>${name}</b> → ${cfg.stages[i + 1]}`, 'mv');
+      setTimeout(() => say(`${icoCheck} ${cfg.acts[i + 1]}`, 'ok'), reduce ? 0 : 350);
+      tell(i + 1, name);
+    };
+    const icoCheck = '<i class="ck">✓</i>';
+    crm.addEventListener('click', (e) => { const c = e.target.closest('.crm-card'); if (c) move(c); });
+    $('[data-crm-new]', crm).addEventListener('click', () => {
+      const [n, det] = cfg.newLead; const b = d.createElement('button'); b.type = 'button'; b.className = 'crm-card';
+      b.innerHTML = `<b>${n}</b><small>${det}</small><span class="crm-next">Move on →</span>`;
+      place(b, 0, true);
+      say(`<b>New ${cfg.kind === 'candidate' ? 'application' : 'enquiry'}:</b> ${n}`, 'mv');
+      setTimeout(() => say(`${icoCheck} ${cfg.flow0}`, 'ok'), reduce ? 0 : 300);
+      setTimeout(() => say(`${icoCheck} ${cfg.acts[0]}`, 'ok'), reduce ? 0 : 650);
+      tell(0, n);
+    });
+    count();
+  });
+
   /* ── Command palette ─────────────────────────────────── */
   const cmd = $('[data-cmd]');
   if (cmd) {
@@ -310,8 +347,8 @@
     const area = params.get('area');
     const msg = F.message, cnt = $('[data-count]', form), status = $('[data-status]', form), prog = $('[data-form-progress]', form);
     if (area && !msg.value) msg.value = `Hi, I run a business in ${area.charAt(0).toUpperCase() + area.slice(1)} and I’d like to talk about…`;
-    const forWho = { photographers: 'a photographer', 'musicians-djs': 'a musician / DJ', 'hair-beauty': 'in hair & beauty', tradespeople: 'a tradesperson', 'personal-trainers-coaches': 'a personal trainer / coach', creatives: 'a freelance creative', 'events-weddings': 'an event / wedding supplier' }[params.get('for')];
-    if (forWho && !msg.value) { msg.value = `Hi, I’m ${forWho} and I’m looking for a website that…`; const c = form.querySelector('input[name=services][value="digital-infrastructure"]'); c && (c.checked = true); }
+    const forWho = { consultant: 'a consultant / adviser', 'business-consultants': 'a business consultant', 'recruitment-consultants': 'a recruitment consultant', 'mortgage-advisers': 'a mortgage adviser', 'insurance-brokers': 'an insurance broker', 'financial-advisers': 'a financial adviser', 'accountants-bookkeepers': 'an accountant / bookkeeper', 'hr-consultants': 'an HR consultant', 'marketing-consultants': 'a marketing consultant', 'estate-letting-agents': 'an estate / letting agent', 'health-safety-consultants': 'a health & safety consultant', photographers: 'a photographer', 'musicians-djs': 'a musician / DJ', 'hair-beauty': 'in hair & beauty', tradespeople: 'a tradesperson', 'personal-trainers-coaches': 'a personal trainer / coach', creatives: 'a freelance creative', 'events-weddings': 'an event / wedding supplier' }[params.get('for')];
+    if (forWho && !msg.value) { msg.value = /consult|advis|agent|broker|accountant/.test(forWho) ? `Hi, I’m ${forWho} and I’m interested in a website and CRM that…` : `Hi, I’m ${forWho} and I’m looking for a website that…`; const c = form.querySelector('input[name=services][value="digital-infrastructure"]'); c && (c.checked = true); }
     const pkg = params.get('package');
     if (pkg && !msg.value) msg.value = `Hi, I’m interested in the ${pkg.charAt(0).toUpperCase() + pkg.slice(1)} package. My business is…`;
     const req = ['name', 'email', 'message', 'consent'];

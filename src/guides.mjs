@@ -298,3 +298,349 @@ ${src([
 ])}`,
   },
 ];
+
+guides.push(
+  {
+    id: 'what-is-a-crm-for-consultants',
+    title: 'What is a CRM — and does a consultant or adviser need one?',
+    seoTitle: 'What Is a CRM and Does a Consultant Need One? (Plain-English Guide)',
+    desc: 'A plain-English explanation of CRMs for consultants, advisers and small firms: what they do, what a pipeline looks like, and when a spreadsheet stops being enough.',
+    category: 'CRM',
+    date: '2026-11-30',
+    mins: 6,
+    icon: 'connect',
+    audience: [],
+    consultants: ['business-consultants', 'financial-advisers', 'hr-consultants'],
+    service: 'business-systems',
+    takeaways: [
+      'A CRM is one place for every contact, conversation, opportunity and follow-up.',
+      'Its real value is the pipeline: you can see what stage every enquiry is at and what happens next.',
+      'Automation — instant replies, reminders, renewals — is where it starts saving hours.',
+      'Start simple: the right CRM fits how you already work.',
+    ],
+    body: `
+<p>CRM stands for <strong>customer relationship management</strong>. In practice, it’s one place where every enquiry, client, conversation, document and follow-up lives — instead of being spread across your inbox, phone, spreadsheets and memory.</p>
+
+<h2>What a CRM actually does</h2>
+<ul>
+<li><strong>Stores contacts and history:</strong> who someone is, how they found you, and every email, call and note.</li>
+<li><strong>Tracks opportunities through a pipeline:</strong> enquiry → discovery call → proposal → won, or whatever stages fit your business.</li>
+<li><strong>Reminds you what to do next:</strong> tasks and follow-ups attached to each client.</li>
+<li><strong>Automates the repetitive bits:</strong> instant replies, booking links, chasers, renewal reminders.</li>
+<li><strong>Shows you the numbers:</strong> where enquiries come from and which turn into work.</li>
+</ul>
+
+<h2>What a pipeline looks like for different consultants</h2>
+<ul>
+<li><strong>Business consultant:</strong> New enquiry → Discovery call → Proposal sent → Negotiation → Won / retainer.</li>
+<li><strong>Mortgage adviser:</strong> Enquiry → Fact-find → Recommendation → Application → Offer → Completion — plus a remortgage reminder years later.</li>
+<li><strong>Recruitment consultant:</strong> Registered → Screened → Submitted → Interview → Offer → Placed.</li>
+<li><strong>Accountant:</strong> Enquiry → Quote → Engagement signed → Onboarding → Active client.</li>
+</ul>
+<p>The stages are yours to define. A good CRM bends to your process, not the other way round.</p>
+
+<h2>When a spreadsheet stops being enough</h2>
+<ul>
+<li>You’ve forgotten to follow up a proposal or a warm enquiry.</li>
+<li>More than one person needs to see the same client information.</li>
+<li>You have renewals, reviews or deadlines that recur.</li>
+<li>You can’t easily answer “where did our best clients come from?”</li>
+</ul>
+
+<h2>How enquiries flow through a CRM</h2>
+<ol>
+<li>An enquiry arrives from your website, email, phone or social media and is logged automatically.</li>
+<li>The enquirer gets an instant, personal-sounding acknowledgement — often with a booking link.</li>
+<li>The right person is assigned and a follow-up task is created.</li>
+<li>Every conversation is logged against the contact.</li>
+<li>If nothing happens, the system nudges you before the lead goes cold.</li>
+</ol>
+
+<h2>Do you need an expensive CRM?</h2>
+<p>Usually not. Many consultants do well with a simple CRM built on tools they already use (for example Microsoft 365 or Google Workspace), or a well-configured off-the-shelf product. The key is setting it up around your pipeline and connecting it to your website so enquiries arrive in the right place automatically.</p>
+
+<div class="callout">See how a CRM would work for <a href="/consultants">your type of consultancy</a> — each page includes a live pipeline demo.</div>
+`,
+  },
+  {
+    id: 'speed-to-lead-enquiry-handling',
+    title: 'How to handle enquiries so none slip through (and reply first)',
+    seoTitle: 'How to Handle Enquiries Fast: Speed-to-Lead Guide for Small Businesses',
+    desc: 'Why responding to enquiries within minutes matters, and a practical system — instant replies, routing, reminders — that small firms and consultants can set up.',
+    category: 'Enquiries',
+    date: '2026-11-30',
+    mins: 5,
+    icon: 'bolt',
+    audience: ['tradespeople', 'events-weddings'],
+    consultants: ['insurance-brokers', 'accountants-bookkeepers', 'marketing-consultants'],
+    service: 'automation-ai',
+    takeaways: [
+      'Response speed is one of the strongest predictors of winning an enquiry.',
+      'Most businesses respond far more slowly than they think.',
+      'An instant automated acknowledgement buys you time without losing the lead.',
+      'Every enquiry should land in one place, with an owner and a next step.',
+    ],
+    body: `
+<p>You’ve paid for the website, the ads or the networking — then an enquiry sits in an inbox until tomorrow. Research on lead response time is remarkably consistent: the faster you reply, the more likely you are to win the work.</p>
+
+<h2>Why speed matters</h2>
+<p>The widely cited MIT/InsideSales lead response research found that contacting a lead within five minutes made firms far more likely to reach and qualify them than waiting even 30 minutes. Other studies show most businesses respond in hours or days, not minutes — which is exactly why being fast is such an advantage for small firms.</p>
+
+<h2>A simple enquiry-handling system</h2>
+<ol>
+<li><strong>One front door.</strong> Website forms, email, phone and social messages all create a record in the same place.</li>
+<li><strong>Instant acknowledgement.</strong> An automatic, friendly reply confirms you’ve received the enquiry, sets expectations and offers a booking link.</li>
+<li><strong>Clear ownership.</strong> Each enquiry is assigned to a person with a due time.</li>
+<li><strong>Ask the right questions up front.</strong> Forms that collect the details you always need (date, budget, location, service) cut the back-and-forth.</li>
+<li><strong>Follow-up reminders.</strong> If there’s no reply from the enquirer, a reminder prompts a second (and third) touch.</li>
+<li><strong>Close the loop.</strong> Mark enquiries as won or lost — and why — so you learn which sources work.</li>
+</ol>
+
+<h2>What to automate (and what not to)</h2>
+<ul>
+<li><strong>Automate:</strong> acknowledgements, booking links, reminders, assignments, data entry into your CRM.</li>
+<li><strong>Keep human:</strong> advice, pricing judgements and anything sensitive. Automation should make you faster, not robotic.</li>
+</ul>
+
+<h2>Out-of-hours enquiries</h2>
+<p>Evenings and weekends are when many people finally get round to enquiring. An instant reply with a booking link lets them lock in a call at a time that suits you both — before they contact the next firm.</p>
+
+<div class="callout">We set up enquiry handling as part of our <a href="/services/automation-ai">automation service</a> and <a href="/consultants">consultant CRMs</a>.</div>
+
+${src([
+  ['Kixie — Speed to lead statistics', 'https://kixie.com/sales-blog/speed-to-lead-response-time-statistics-that-drive-conversions'],
+  ['LeanData — Modern rules of lead response time', 'https://www.leandata.com/blog/the-modern-rules-of-lead-response-time'],
+  ['Neil Patel — Response time to new leads', 'https://neilpatel.com/marketing-stats/response-time-new-leads/'],
+])}`,
+  },
+  {
+    id: 'mortgage-adviser-website-compliance',
+    title: 'Mortgage adviser website checklist: compliance, trust and leads',
+    seoTitle: 'Mortgage Adviser Website Checklist: FCA Compliance, Trust & Leads',
+    desc: 'A practical website checklist for UK mortgage advisers and brokers: FCA status disclosure, risk warnings, secure enquiries, trust signals and remortgage follow-up.',
+    category: 'Financial services',
+    date: '2026-11-30',
+    mins: 6,
+    icon: 'key',
+    audience: [],
+    consultants: ['mortgage-advisers', 'financial-advisers', 'insurance-brokers'],
+    service: 'digital-infrastructure',
+    takeaways: [
+      'Show your statutory status disclosure using the regulator’s full name.',
+      'Promotions for loans secured on a home need the prescribed repossession warning.',
+      'Never collect sensitive financial details by plain email — use secure forms.',
+      'Your CRM should remind you about product end dates before the lender does.',
+    ],
+    body: `
+<p>Mortgage advisers need a website that wins trust, generates enquiries and stays on the right side of FCA rules. This checklist covers the essentials. <em>It isn’t legal or compliance advice — always have final wording approved by your compliance support or network.</em></p>
+
+<h2>1. Statutory status disclosure</h2>
+<p>The FCA Handbook (GEN 4) sets out how firms describe their regulatory status. For most UK firms that aren’t PRA-authorised, the required wording is “Authorised and regulated by the Financial Conduct Authority”, and firms must use the regulator’s full name rather than the abbreviation. Appointed representatives have their own required wording that names their principal firm.</p>
+
+<h2>2. Repossession risk warning</h2>
+<p>FCA rules require financial promotions for loans secured on a home to carry the prescribed warning that your home may be repossessed if you do not keep up repayments, with additional wording where debt consolidation is promoted. The rules also expect warnings to be given appropriate prominence — so design them in, don’t hide them in tiny footer text.</p>
+
+<h2>3. Fair, clear and not misleading</h2>
+<p>Avoid overclaiming (“best rates guaranteed”), keep rates and examples up to date, and balance benefits with risks. The FCA has highlighted particular risk where promotions for complex products are unbalanced.</p>
+
+<h2>4. Secure enquiries and fact-finds</h2>
+<ul>
+<li>Keep the first enquiry short: name, contact, what they need, timeframe.</li>
+<li>Send a secure fact-find link afterwards — not a request to email payslips.</li>
+<li>Record consent and the enquiry source in your CRM.</li>
+</ul>
+
+<h2>5. Trust signals</h2>
+<ul>
+<li>Adviser profiles and qualifications.</li>
+<li>Genuine client reviews.</li>
+<li>Clear explanation of fees and how you’re paid.</li>
+<li>Local office or service area, with consistent contact details.</li>
+</ul>
+
+<h2>6. Pages that match how clients search</h2>
+<p>First-time buyers, remortgages, buy-to-let, self-employed mortgages and protection — each deserves its own page answering real questions.</p>
+
+<h2>7. Follow-up that wins repeat business</h2>
+<p>Store each client’s product end date in your CRM and trigger a reminder months beforehand. Clients who hear from you first are far less likely to drift to a product transfer with their lender.</p>
+
+<div class="callout">See our <a href="/consultants/mortgage-advisers">websites and CRM for mortgage advisers</a>.</div>
+
+${src([
+  ['FCA Handbook — GEN 4 Statutory status disclosure', 'https://www.handbook.fca.org.uk/handbook/GEN/4/?view=chapter'],
+  ['FCA Handbook — CONC 3.6 Promotions for credit secured on land', 'https://handbook.fca.org.uk/handbook/CONC/3/6.html'],
+  ['FCA — Strategy letter to mortgage intermediaries (Jan 2025)', 'https://fca.org.uk/publication/correspondence/fca-strategy-mortgage-intermediaries.pdf'],
+])}`,
+  },
+  {
+    id: 'applicant-tracking-system-guide',
+    title: 'Applicant tracking systems: what to look for (and why candidate experience matters)',
+    seoTitle: 'Applicant Tracking System (ATS) Guide for UK Employers',
+    desc: 'What an applicant tracking system does, the features that matter, why short applications win, and when a bespoke recruitment system beats an off-the-shelf ATS.',
+    category: 'Recruitment',
+    date: '2026-11-30',
+    mins: 7,
+    icon: 'user',
+    audience: [],
+    consultants: ['recruitment-consultants', 'hr-consultants'],
+    service: 'business-systems',
+    takeaways: [
+      'An ATS moves every candidate through clear stages, with one source of truth.',
+      'Short, mobile-friendly applications dramatically improve completion.',
+      'Automated updates and self-scheduling are the biggest candidate-experience wins.',
+      'Choose bespoke when your approvals and process don’t fit a standard tool.',
+    ],
+    body: `
+<p>An applicant tracking system (ATS) is software that manages hiring from vacancy to new starter: posting roles, collecting applications, moving candidates through stages, scheduling interviews and reporting on the process.</p>
+
+<h2>Core features to look for</h2>
+<ul>
+<li><strong>Vacancy requests and approvals</strong> so roles are signed off before they go live.</li>
+<li><strong>Careers page and job board posting</strong> from one place.</li>
+<li><strong>Short, mobile-first application forms.</strong></li>
+<li><strong>Screening questions and scoring</strong> for consistent, fair shortlisting.</li>
+<li><strong>Interview scheduling</strong> connected to interviewers’ calendars.</li>
+<li><strong>Structured feedback scorecards.</strong></li>
+<li><strong>Offers, references and right-to-work checks</strong> tracked to completion.</li>
+<li><strong>Talent pools with consent and retention rules.</strong></li>
+<li><strong>Reporting:</strong> time-to-hire, source of hire, stage drop-off.</li>
+</ul>
+
+<h2>Candidate experience is a conversion problem</h2>
+<p>Every extra step loses applicants. SHRM reported Appcast research finding that completion rates drop by almost half when applications ask 50 or more questions compared with 25 or fewer, and that cutting the process to around five minutes can dramatically increase conversions. Forcing candidates to create an account before they can apply is another well-known cause of drop-off.</p>
+<p>What good looks like:</p>
+<ul>
+<li>Apply in minutes, on a phone, without creating a login.</li>
+<li>An instant confirmation and an honest timeline.</li>
+<li>Automatic updates whenever their status changes.</li>
+<li>Self-service interview booking.</li>
+<li>A timely, respectful outcome — even when it’s a no.</li>
+</ul>
+
+<h2>Hiring manager experience matters too</h2>
+<p>If hiring managers find the system painful, they’ll work around it by email. Give them one board showing their vacancies, simple approvals (ideally from Outlook or Teams), and shared scorecards.</p>
+
+<h2>Data protection</h2>
+<p>The ICO publishes specific guidance on recruitment and selection under UK GDPR. Build in a clear privacy notice, sensible retention periods and secure handling of right-to-work and other check data.</p>
+
+<h2>Off-the-shelf or bespoke?</h2>
+<ul>
+<li><strong>Off-the-shelf</strong> suits teams whose process matches the product and who want to start quickly.</li>
+<li><strong>Bespoke</strong> suits organisations with specific approval routes, safer-recruitment steps, unusual volumes or a need to integrate tightly with Microsoft 365 or HR systems — and avoids per-seat fees for unused features.</li>
+</ul>
+
+<div class="callout">See our <a href="/recruitment-systems">bespoke recruitment systems</a> — including a live pipeline demo.</div>
+
+${src([
+  ['SHRM — Study: most job seekers abandon online applications', 'https://www.shrm.org/topics-tools/news/technology/study-job-seekers-abandon-online-job-applications'],
+  ['SHRM — 92% never finish online job applications', 'https://www.shrm.org/topics-tools/news/talent-acquisition/people-92-never-finish-online-job-applications'],
+  ['ICO — Recruitment and selection guidance', 'https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/employment/recruitment-and-selection/'],
+])}`,
+  },
+  {
+    id: 'recruitment-agency-crm-vs-ats',
+    title: 'Recruitment agency CRM vs ATS: what’s the difference and what do you need?',
+    seoTitle: 'Recruitment CRM vs ATS: What Agencies Actually Need',
+    desc: 'The difference between a recruitment CRM and an ATS, why agencies need both connected, and how to handle consent and record-keeping under the Conduct Regulations.',
+    category: 'Recruitment',
+    date: '2026-11-30',
+    mins: 5,
+    icon: 'connect',
+    audience: [],
+    consultants: ['recruitment-consultants'],
+    service: 'business-systems',
+    takeaways: [
+      'An ATS tracks candidates through stages; a CRM manages relationships with clients and candidates.',
+      'Agencies need both — connected — so vacancies, candidates and placements share one record.',
+      'Build candidate consent before CV submission into the workflow.',
+      'Set retention schedules that meet both the Conduct Regulations and UK GDPR.',
+    ],
+    body: `
+<p>Agency recruiters often hear “ATS” and “CRM” used interchangeably. They overlap, but they do different jobs — and agencies need both.</p>
+
+<h2>The difference</h2>
+<ul>
+<li><strong>ATS (applicant tracking system):</strong> manages candidates applying for specific vacancies and moves them through stages — applied, screened, submitted, interview, offer, placed.</li>
+<li><strong>CRM (customer relationship management):</strong> manages relationships over time — clients, hiring managers, business development, and candidates you want to stay in touch with for future roles.</li>
+</ul>
+<p>In-house HR teams can often live with an ATS alone. Agencies sell to clients <em>and</em> place candidates, so they need the two sides connected.</p>
+
+<h2>What a connected agency system looks like</h2>
+<ol>
+<li>A client vacancy is logged against the client record.</li>
+<li>The vacancy publishes to your website and job boards.</li>
+<li>Applicants flow into the vacancy pipeline; existing talent-pool candidates are matched.</li>
+<li>Consent is recorded before a CV is sent to the client.</li>
+<li>Interviews, offers and placements update both the candidate and client records.</li>
+<li>Placement fees and invoices link back to the client.</li>
+</ol>
+
+<h2>Consent and records</h2>
+<p>Professional bodies such as APSCo note that the Conduct of Employment Agencies and Employment Businesses Regulations 2003 already require consent from a candidate before an identifiable CV is introduced to a client, and set minimum record-retention periods. The REC’s legal guidance explains the wider record-keeping duties. Your system should make the compliant route the easy one — for example, by not allowing a CV to be sent until consent is recorded.</p>
+
+<h2>Retention and UK GDPR</h2>
+<p>Keep candidate data only as long as you need it, with clear retention schedules. Automated reviews (“this record is due for deletion or re-consent”) keep your database clean and lawful.</p>
+
+<div class="callout">See our <a href="/consultants/recruitment-consultants">recruitment agency websites & CRM</a> and <a href="/recruitment-systems">bespoke recruitment systems</a>.</div>
+
+${src([
+  ['APSCo — GDPR FAQs for recruiters', 'https://uk.apsco.org/member-hub/legal-services/gdpr-faqs'],
+  ['REC — Record keeping legal guide', 'https://www.rec.uk.com/recruiters/legal/legal-guide/record-keeping'],
+  ['Legislation.gov.uk — Conduct Regulations 2003, regulation 29', 'https://legislation.gov.uk/uksi/2003/3319/regulation/29'],
+  ['ICO — Keeping recruitment records', 'https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/employment/recruitment-and-selection/keeping-recruitment-records/'],
+])}`,
+  },
+  {
+    id: 'letting-agent-website-requirements',
+    title: 'Letting agent website requirements: fees, schemes and what to publish',
+    seoTitle: 'Letting Agent Website Requirements: Fees, Redress & CMP Display',
+    desc: 'What UK letting agents must publish on their website — relevant fees, redress scheme and client money protection details — plus what makes an agency site win valuations.',
+    category: 'Property',
+    date: '2026-11-30',
+    mins: 4,
+    icon: 'pin',
+    audience: [],
+    consultants: ['estate-letting-agents'],
+    service: 'digital-infrastructure',
+    takeaways: [
+      'Letting agents must publish a list of relevant fees on their website.',
+      'Show the name of your redress scheme with the list of fees.',
+      'If you hold client money, show your client money protection scheme too.',
+      'Make the fees page easy to find — and easy for you to keep current.',
+    ],
+    body: `
+<p>If you run a letting or property management agency in England, your website isn’t just marketing — it carries legal display requirements. <em>This is a practical summary, not legal advice; check current guidance from your local trading standards or professional body.</em></p>
+
+<h2>What you must publish</h2>
+<ul>
+<li><strong>A list of relevant fees.</strong> The Consumer Rights Act 2015 requires letting agents to publicise their relevant fees, both at their premises and on their website if they have one.</li>
+<li><strong>Your redress scheme.</strong> Agents required to belong to a redress scheme must state that and name the scheme, alongside the list of fees.</li>
+<li><strong>Client money protection.</strong> Agents who hold client money must belong to an approved client money protection scheme and state which one, with the list of fees.</li>
+</ul>
+<p>Local authority guidance also notes the duty extends to third-party websites where you advertise properties — either by displaying the fees there or linking to your own fees page.</p>
+
+<h2>Make it easy</h2>
+<ul>
+<li>A dedicated “Fees & schemes” page, linked from your main menu and footer.</li>
+<li>Clear descriptions of each fee, written for landlords and tenants.</li>
+<li>Scheme logos and names, with certificates where required.</li>
+<li>A simple way for you to update figures without a developer.</li>
+</ul>
+
+<h2>Beyond compliance: winning instructions</h2>
+<ul>
+<li>An instant valuation request on every page.</li>
+<li>Local area guides that rank for “estate agent + area”.</li>
+<li>Reviews and sold/let examples.</li>
+<li>A CRM that books valuations, matches applicants and keeps landlords updated automatically.</li>
+</ul>
+
+<div class="callout">See our <a href="/consultants/estate-letting-agents">websites & CRM for estate and letting agents</a>.</div>
+
+${src([
+  ['Legislation.gov.uk — Consumer Rights Act 2015, section 83', 'https://legislation.gov.uk/ukpga/2015/15/section/83/data.html'],
+  ['Shelter England — Letting agency charges and regulation', 'https://england.shelter.org.uk/professional_resources/legal/costs_of_renting/tenant_fees_and_other_costs/letting_agency_services_charges_and_regulation'],
+  ['Bristol City Council — Publishing fees and scheme information', 'https://bristol.gov.uk/ntselat/letting-agency/publishing-fees-and-scheme-information'],
+])}`,
+  },
+);

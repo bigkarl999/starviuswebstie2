@@ -5,6 +5,7 @@ import {
 import { icon } from './icons.mjs';
 import { audiences, audiencePath, audienceHub, packages } from './audiences.mjs';
 import { guides, guidePath } from './guides.mjs';
+import { consultants, consultantPath, consultantHub, recruitment as RS } from './consultants.mjs';
 import { esc, eyebrow, faqBlock, ctaBand, pageHero, crumbs, faqSchema } from './layout.mjs';
 
 const arrow = icon('arrow', 18);
@@ -173,6 +174,7 @@ export function home() {
     <div class="sec-head sec-head-row reveal"><div>${eyebrow('Technology solutions')}<h2>Business systems <span class="grad">built for growth.</span></h2></div><p class="lede-sm">We don’t just provide services — we engineer the complete digital ecosystem your business needs to run efficiently and scale.</p></div>
     <div class="svc-grid">${services.map(serviceCard).join('')}
       <a class="svc-card svc-card-feature reveal" data-spot href="${retailPath}" style="--d:350ms"><span class="svc-num">★</span><span class="svc-ico">${icon('cart', 26)}</span><h3>Retail & grocery systems</h3><p>Complete POS, inventory and stock control — with a till demo you can try right now.</p><span class="svc-go">Try the till ${icon('arrowUp', 16)}</span></a>
+      <a class="svc-card svc-card-feature reveal" data-spot href="${RS.path}" style="--d:420ms"><span class="svc-num">★</span><span class="svc-ico">${icon('building', 26)}</span><h3>Recruitment systems</h3><p>Bespoke applicant tracking built around your hiring pipeline — with great candidate experience.</p><span class="svc-go">Try the pipeline ${icon('arrowUp', 16)}</span></a>
     </div></div></section>`;
 
   const work = `<section class="section work-sec" id="work"><div class="wrap">
@@ -204,7 +206,11 @@ export function home() {
   </div></section>`;
   const guideTeaser = `<section class="section"><div class="wrap"><div class="sec-head sec-head-row reveal"><div>${eyebrow('Free guides')}<h2>Straight answers, <span class="grad">no jargon.</span></h2></div><a class="btn btn-ghost btn-sm" href="/guides">All guides ${icon('arrow', 16)}</a></div>
     <div class="guide-grid">${guides.slice(0, 3).map(guideCard).join('')}</div></div></section>`;
-  return hero + marquee + finder() + problem + svcs + freelancers + automationDemo() + work + calculator() + who + process + why + guideTeaser + faqBlock(faqs) + ctaBand();
+  const advisers = `<section class="section aud-sec"><div class="wrap">
+    <div class="sec-head sec-head-row reveal"><div>${eyebrow('Consultants & advisers')}<h2>A website that wins clients. <span class="grad">A CRM that keeps them.</span></h2></div><a class="btn btn-ghost btn-sm" href="${consultantHub.path}">Website + CRM for consultants ${icon('arrow', 16)}</a></div>
+    <div class="aud-strip reveal">${consultants.map((c) => `<a href="${consultantPath(c)}" style="--ac:${c.accent}">${icon(c.icon, 18)}<span>${esc(c.short)}</span></a>`).join('')}<a href="${RS.path}" style="--ac:#7B8CFF">${icon('building', 18)}<span>Recruitment systems</span></a></div>
+  </div></section>`;
+  return hero + marquee + finder() + problem + svcs + freelancers + advisers + automationDemo() + work + calculator() + who + process + why + guideTeaser + faqBlock(faqs) + ctaBand();
 }
 
 // ── SERVICES INDEX ──────────────────────────────────────────
@@ -216,7 +222,9 @@ export function servicesIndex() {
     lede: 'Five pillars, one goal: technology that reduces friction, saves time and supports sustainable growth. Use one service or combine them — we’ll only recommend what you need.',
     actions: `<a class="btn btn-primary magnetic" href="/contact">Book a free consultation ${arrow}</a><a class="btn btn-ghost" href="${retailPath}">Retail systems</a>`,
   }) + `<section class="section"><div class="wrap"><div class="svc-grid">${services.map(serviceCard).join('')}
-    <a class="svc-card svc-card-feature reveal" data-spot href="${retailPath}"><span class="svc-num">★</span><span class="svc-ico">${icon('cart', 26)}</span><h3>Retail & grocery systems</h3><p>Our complete package for shops: POS, stock, click & collect and reporting.</p><span class="svc-go">Explore ${icon('arrowUp', 16)}</span></a></div></div></section>
+    <a class="svc-card svc-card-feature reveal" data-spot href="${retailPath}"><span class="svc-num">★</span><span class="svc-ico">${icon('cart', 26)}</span><h3>Retail & grocery systems</h3><p>Our complete package for shops: POS, stock, click & collect and reporting.</p><span class="svc-go">Explore ${icon('arrowUp', 16)}</span></a>
+    <a class="svc-card svc-card-feature reveal" data-spot href="${RS.path}"><span class="svc-num">★</span><span class="svc-ico">${icon('building', 26)}</span><h3>Recruitment systems</h3><p>Bespoke applicant tracking: vacancies, candidates, interviews and onboarding.</p><span class="svc-go">Explore ${icon('arrowUp', 16)}</span></a>
+    <a class="svc-card svc-card-feature reveal" data-spot href="${consultantHub.path}"><span class="svc-num">★</span><span class="svc-ico">${icon('connect', 26)}</span><h3>Consultant CRMs</h3><p>Websites and CRMs for consultants, advisers, brokers and agents.</p><span class="svc-go">Explore ${icon('arrowUp', 16)}</span></a></div></div></section>
     <section class="section eco-sec"><div class="wrap split"><div class="split-intro reveal">${eyebrow('How it fits together')}<h2>One ecosystem, <span class="grad">not isolated tools.</span></h2><p class="lede-sm">Each service plugs into the others. Hover a pillar to see how it connects.</p></div>
     <div class="eco reveal" data-eco aria-hidden="true"><svg viewBox="0 0 400 400" class="eco-lines"></svg><div class="eco-core"><span class="logo"><span class="logo-a">S</span><span class="logo-dot">.</span></span></div>${services.map((s, i) => `<a tabindex="-1" class="eco-node" href="${servicePath(s)}" style="--a:${i * 72 - 90}deg">${icon(s.icon, 20)}<span>${esc(s.short)}</span></a>`).join('')}</div></div></section>
     ${faqBlock(faqs.slice(0, 4))}${ctaBand()}`;
@@ -596,7 +604,7 @@ export function guidePage(g) {
       ${g.body}
     </article>
     <aside class="article-side"><div class="side-card" data-spot><p class="eyebrow"><span class="eb-dot"></span>Need a hand?</p><h3>Free, no-pressure consultation</h3><p>Tell us what you need and get a fixed quote — no jargon.</p><a class="btn btn-primary btn-block" href="/contact">Talk to us ${icon('arrow', 16)}</a></div>
-      ${auds.length ? `<div class="side-card"><h3>Built for</h3><ul class="side-links">${auds.map((a) => `<li><a href="${audiencePath(a)}">${icon(a.icon, 16)}${esc(a.name)}</a></li>`).join('')}</ul></div>` : ''}
+      ${auds.length || (g.consultants || []).length ? `<div class="side-card"><h3>Built for</h3><ul class="side-links">${auds.map((a) => `<li><a href="${audiencePath(a)}">${icon(a.icon, 16)}${esc(a.name)}</a></li>`).join('')}${(g.consultants || []).map((id) => consultants.find((c) => c.id === id)).filter(Boolean).map((c) => `<li><a href="${consultantPath(c)}">${icon(c.icon, 16)}${esc(c.name)}</a></li>`).join('')}${/recruit|applicant/.test(g.id) ? `<li><a href="${RS.path}">${icon('user', 16)}Recruitment systems</a></li>` : ''}</ul></div>` : ''}
     </aside>
   </div></section>
   <section class="section"><div class="wrap"><div class="sec-head reveal">${eyebrow('Keep reading')}<h2>More <span class="grad">guides.</span></h2></div><div class="guide-grid">${more.map(guideCard).join('')}</div></div></section>
@@ -615,7 +623,133 @@ export function regionHub() {
     <div class="who-grid">${towns.map((t, i) => `<a class="who reveal" data-spot href="${townPath(t)}" style="--d:${i * 70}ms"><span class="who-ico">${icon('pin', 24)}</span><h3>${t.name}</h3><p>${esc(t.focus.map(([n]) => n).join(' · '))}</p><span class="link">Explore ${icon('arrow', 14)}</span></a>`).join('')}</div></div></section>
   <section class="section"><div class="wrap split"><div class="split-intro reveal">${eyebrow('What we do locally')}<h2>One partner for <span class="grad">every system.</span></h2></div>
     <div class="reveal"><p class="big-p">Websites, online shops, booking systems, POS and stock, automation, AI and local SEO — set up properly and explained in plain English.</p>
-    <ul class="chips">${services.map((s) => `<li><a href="${servicePath(s)}">${esc(s.name)}</a></li>`).join('')}<li><a href="${retailPath}">Retail & grocery</a></li><li><a href="${audienceHub.path}">Freelancer websites</a></li></ul></div></div></section>
+    <ul class="chips">${services.map((s) => `<li><a href="${servicePath(s)}">${esc(s.name)}</a></li>`).join('')}<li><a href="${retailPath}">Retail & grocery</a></li><li><a href="${audienceHub.path}">Freelancer websites</a></li><li><a href="${consultantHub.path}">Consultant CRMs</a></li><li><a href="${RS.path}">Recruitment systems</a></li></ul></div></div></section>
   <section class="section"><div class="wrap"><div class="sec-head reveal">${eyebrow('Local work')}<h2>Proof, <span class="grad">right here.</span></h2></div><div class="proj-grid one">${projectCard(projects[0], 0)}</div></div></section>
   ${ctaBand('Let’s talk about your <span class="grad">South Yorkshire business.</span>')}`;
+}
+
+
+// ═════════════════════════════════════════════════════════
+//  CONSULTANTS · RECRUITMENT SYSTEMS
+// ═════════════════════════════════════════════════════════
+const candMsgsATS = ['Thanks for applying! We’ll be in touch within 3 working days.', 'Good news — your application is being reviewed by the team.', 'You’re invited to interview. Choose a time that suits you →', 'Congratulations! We’d love to offer you the role.', 'Next steps: references and your right-to-work check.', 'Welcome aboard! Here’s everything for your first day.'];
+const candMsgsAgency = ['Thanks for registering — a consultant will call you shortly.', 'Great chat! We’ll match you with suitable roles.', 'With your consent, we’ve shared your CV with the client.', 'Interview confirmed — here are the details and tips.', 'You’ve got an offer! Let’s talk it through.', 'Congratulations on your new role — good luck!'];
+
+export function crmDemo({ title, stages, leads, newLead, flow, candidate = false, msgs = null, kind = 'enquiry' }) {
+  const acts = stages.map((st, i) => (i === 0 ? flow[1] || 'Instant acknowledgement sent' : `${st}: ${['next step scheduled and owner notified', 'reminder set if nothing happens in 3 days', 'contact updated automatically', 'task created for you'][i % 4]}`));
+  const cfg = { stages, acts, newLead, flow0: flow[0], msgs: candidate ? msgs : null, kind };
+  return `<div class="crm reveal${candidate ? ' crm-cand' : ''}" data-crm="${esc(JSON.stringify(cfg))}">
+    <div class="crm-head"><span>${icon('connect', 16)} ${esc(title)}</span><button type="button" class="btn btn-primary btn-sm" data-crm-new>${icon('plus', 14)} New ${kind === 'candidate' ? 'application' : 'enquiry'}</button></div>
+    <div class="crm-body">
+      <div class="crm-board" role="list">${stages.map((st, i) => `<div class="crm-col" data-col="${i}" role="listitem"><div class="crm-col-h"><b>${esc(st)}</b><span data-count>0</span></div><div class="crm-cards">${leads.filter((l) => l[2] === i).map(([n, d]) => `<button type="button" class="crm-card" data-stage="${i}"><b>${esc(n)}</b><small>${esc(d)}</small><span class="crm-next">Move on ${icon('arrow', 12)}</span></button>`).join('')}</div></div>`).join('')}</div>
+      <div class="crm-side">
+        ${candidate ? `<div class="phone" aria-live="polite"><div class="phone-top"><span></span></div><p class="phone-label">What the candidate sees</p><div class="phone-msgs" data-cand><div class="pm pm-sys">Messages appear here as the candidate moves through your pipeline.</div></div></div>` : ''}
+        <div class="crm-log-wrap"><p class="crm-log-h">${icon('bolt', 14)} Automation log</p><ol class="crm-log" data-crm-log aria-live="polite"><li class="muted">Click a card to move it on, or add a new ${kind === 'candidate' ? 'application' : 'enquiry'}.</li></ol></div>
+      </div>
+    </div>
+  </div>`;
+}
+
+function consultantCard(c, i) {
+  return `<a class="aud-card reveal" data-spot href="${consultantPath(c)}" style="--d:${(i % 4) * 70}ms;--ac:${c.accent}">
+    <span class="aud-ico">${icon(c.icon, 24)}</span><h3>${esc(c.name)}</h3><p>${esc(c.tagline)}</p>
+    <span class="svc-go">Website + CRM ${icon('arrowUp', 16)}</span></a>`;
+}
+
+function flowCard(c) {
+  return `<div class="bp flowcard reveal" style="--ac:${c.accent}" aria-label="How an enquiry is handled">
+    <div class="bp-head"><span>${icon('bolt', 16)} enquiry-flow.auto</span><span class="bp-tag">${esc(c.short)}</span></div>
+    <ol class="fc-steps">${c.flow.map((f, i) => `<li style="--i:${i}"><span class="fc-n">${i + 1}</span><span>${esc(f)}</span></li>`).join('')}</ol>
+    <div class="bp-foot">${icon('check', 14)} Nothing slips through · every step logged</div></div>`;
+}
+
+export function consultantsHubPage() {
+  return pageHero({
+    trail: [['Consultants & advisers']],
+    eb: 'Consultants & advisers',
+    h1: 'A website that wins clients. <span class="grad">A CRM that keeps them.</span>',
+    lede: 'Consultants and advisers win work on trust and lose it on follow-up. We build websites that prove your expertise and CRMs that capture every enquiry, move it through your pipeline and remind you before anything slips — tailored to how your profession actually works.',
+    actions: `<a class="btn btn-primary magnetic" href="/contact?for=consultant">Book a free consultation ${arrow}</a><a class="btn btn-ghost" href="#types">Find your profession</a>`,
+  }) + `
+  <section class="section" id="types"><div class="wrap"><div class="sec-head reveal">${eyebrow('Who we help')}<h2>Built around <span class="grad">your profession.</span></h2><p class="lede-sm">Each page shows your pipeline, how enquiries are handled and — for regulated professions — what your website must include.</p></div>
+    <div class="aud-grid">${consultants.map(consultantCard).join('')}<a class="aud-card reveal" data-spot href="${RS.path}" style="--ac:#7B8CFF"><span class="aud-ico">${icon('building', 24)}</span><h3>In-house hiring teams</h3><p>Bespoke recruitment systems (ATS)</p><span class="svc-go">See recruitment systems ${icon('arrowUp', 16)}</span></a></div></div></section>
+  <section class="section"><div class="wrap"><div class="sec-head reveal">${eyebrow('How it fits together')}<h2>Website, CRM and automation — <span class="grad">one system.</span></h2></div>
+    <ol class="sys-flow reveal">${[['browser', 'Website', 'Proves your expertise and captures enquiries with the right questions.'], ['bolt', 'Instant reply', 'An acknowledgement and booking link goes out in seconds.'], ['connect', 'CRM pipeline', 'Every enquiry has a stage, an owner and a next step.'], ['calendar', 'Reminders & renewals', 'Follow-ups, reviews and renewals are scheduled automatically.'], ['pulse', 'Reporting', 'See which sources bring your best clients.']].map(([ic, t, d], i) => `<li style="--i:${i}"><span class="sf-ico">${icon(ic, 22)}</span><b>${t}</b><small>${d}</small></li>`).join('')}</ol>
+  </div></section>
+  <section class="section"><div class="wrap split"><div class="split-intro reveal">${eyebrow('Why speed matters')}<h2>The first to reply <span class="grad">usually wins.</span></h2></div>
+    <div class="reveal"><p class="big-p">Lead-response research consistently finds that replying within minutes makes you far more likely to reach and qualify an enquiry than replying even half an hour later — yet most firms take hours or days.</p><p>An instant, personal-sounding acknowledgement and a booking link mean you’re first, even when you’re with a client. <a class="link" href="/guides/speed-to-lead-enquiry-handling">Read the enquiry-handling guide ${icon('arrow', 14)}</a></p></div></div></section>
+  ${faqBlock([
+    ['Do you build the CRM from scratch?', 'It depends. Sometimes the best answer is configuring an existing CRM; sometimes a tailored system on Microsoft 365 / Power Platform or a custom web app fits better. We recommend what suits your size, budget and process.'],
+    ['Can you work with regulated firms?', 'Yes. We build the required disclosures and structures into your website and keep sensitive data in secure systems. Final wording on regulated promotions should be approved by your compliance support.'],
+    ['Can you connect my website to my CRM?', 'Yes — that’s the point. Website enquiries flow straight into your pipeline with the source recorded.'],
+    ['Can you migrate data from spreadsheets?', 'Yes. We clean, de-duplicate and import your existing contacts and history.'],
+  ])}${ctaBand('Let’s map your <span class="grad">client pipeline.</span>')}`;
+}
+
+export function consultantFaqs(c) { return [...c.faqs, ['How much does a website and CRM cost?', 'Every project gets a fixed, written quote after a free consultation, based on what you need — a website, a CRM, or both connected.']]; }
+
+export function consultantPage(c) {
+  const g = guides.find((x) => x.id === c.guide);
+  const others = consultants.filter((x) => x.id !== c.id).slice(0, 3);
+  return pageHero({
+    trail: [['Consultants & advisers', consultantHub.path], [c.name]],
+    eb: 'Website + CRM for ' + c.short.toLowerCase(),
+    h1: c.h1,
+    lede: esc(c.lede),
+    actions: `<a class="btn btn-primary magnetic" href="/contact?for=${c.id}">Get a free consultation ${arrow}</a><a class="btn btn-ghost" href="#crm">${icon('play', 16)} See your CRM</a>`,
+    aside: flowCard(c),
+  }) + `
+  <section class="section"><div class="wrap split">
+    <div class="split-intro reveal">${eyebrow('Sound familiar?')}<h2>Where clients <span class="grad">slip away.</span></h2></div>
+    <ul class="pain-list reveal">${c.pains.map((p) => `<li data-spot>${icon('bolt', 18)}<span>${esc(p)}</span></li>`).join('')}</ul>
+  </div></section>
+  <section class="section"><div class="wrap"><div class="sec-head reveal">${eyebrow('Your website')}<h2>A website that <span class="grad">wins the first call.</span></h2></div>
+    <div class="inc-grid">${c.website.map(([n, d], i) => `<div class="inc reveal" data-spot style="--d:${(i % 2) * 70}ms"><span class="inc-n">0${i + 1}</span><h3>${esc(n)}</h3><p>${esc(d)}</p></div>`).join('')}</div></div></section>
+  <section class="section crm-sec" id="crm"><div class="wrap">
+    <div class="sec-head reveal">${eyebrow('Your CRM · live demo')}<h2>How a CRM works <span class="grad">for ${esc(c.short.toLowerCase())}.</span></h2><p class="lede-sm">This is a typical pipeline for your profession. Click a card to move it to the next stage, or add a new ${c.candidate ? 'candidate' : 'enquiry'} — and watch what the system does for you.</p></div>
+    ${crmDemo({ title: c.short.toLowerCase().replace(/ /g, '-') + '.pipeline', stages: c.stages, leads: c.leads, newLead: c.newLead, flow: c.flow, candidate: !!c.candidate, msgs: candMsgsAgency, kind: c.candidate ? 'candidate' : 'enquiry' })}
+  </div></section>
+  <section class="section"><div class="wrap split">
+    <div class="split-intro reveal sticky">${eyebrow('Enquiry handling')}<h2>Every enquiry, <span class="grad">handled the same way.</span></h2><p class="lede-sm">Consistent, fast and logged — even when you’re with a client.</p></div>
+    <div class="reveal">${stepsList(c.flow.map((f, i) => [['Capture', 'Acknowledge', 'Qualify', 'Progress', 'Follow up', 'Review'][i] || 'Step', f]))}
+      <h3 class="sub-h">Automations we typically set up</h3><ul class="chips">${c.automations.map((a) => `<li>${esc(a)}</li>`).join('')}</ul>
+      <h3 class="sub-h">Connects with</h3><ul class="chips">${c.integrations.map((a) => `<li>${esc(a)}</li>`).join('')}</ul></div>
+  </div></section>
+  ${c.compliance ? `<section class="section"><div class="wrap"><div class="comp reveal" data-spot><div><span class="comp-ico">${icon('shield', 26)}</span>${eyebrow('Compliance built in')}<h2>Rules your website <span class="grad">must follow.</span></h2></div><div><ul>${c.compliance.map((x) => `<li>${icon('check', 16)}<span>${esc(x)}</span></li>`).join('')}</ul><p class="muted comp-note">This is practical guidance, not legal or compliance advice. We build the structure; your compliance support approves final wording.${g && /compliance|requirements|crm-vs-ats/.test(g.id) ? ` <a class="link" href="${guidePath(g)}">Read the full guide ${icon('arrow', 14)}</a>` : ''}</p></div></div></div></section>` : ''}
+  ${g ? `<section class="section"><div class="wrap"><div class="sec-head reveal">${eyebrow('Free guide')}<h2>Read this <span class="grad">first.</span></h2></div><div class="guide-grid one">${guideCard(g, 0)}</div></div></section>` : ''}
+  ${faqBlock(consultantFaqs(c))}
+  <section class="section rel-sec"><div class="wrap"><div class="sec-head reveal">${eyebrow('We also help')}<h2>Other <span class="grad">consultants & advisers.</span></h2></div><div class="aud-grid three">${others.map(consultantCard).join('')}</div></div></section>
+  ${ctaBand(`Let’s build your <span class="grad">website & CRM.</span>`)}`;
+}
+
+export function recruitmentPage() {
+  const R2 = RS;
+  return pageHero({
+    trail: [['Services', '/services'], ['Recruitment systems']],
+    eb: 'Recruitment systems',
+    h1: 'Hiring software built around <span class="grad">your pipeline.</span>',
+    lede: 'Bespoke recruitment and applicant tracking systems that fit how you actually hire — vacancy approvals, quick mobile applications, screening, interviews, offers and onboarding — with a candidate experience people remember for the right reasons.',
+    actions: `<a class="btn btn-primary magnetic" href="/contact?service=recruitment">Talk about your hiring process ${arrow}</a><a class="btn btn-ghost" href="#ats">${icon('play', 16)} Try the pipeline</a>`,
+    aside: `<div class="bp flowcard reveal" style="--ac:#7B8CFF"><div class="bp-head"><span>${icon('user', 16)} hiring-pipeline.map</span><span class="bp-tag">ATS</span></div><ol class="fc-steps">${['Vacancy approved', 'Published to careers site & job boards', 'Quick apply on mobile', 'Screened & shortlisted', 'Interview self-booked', 'Offer, checks & onboarding'].map((f, i) => `<li style="--i:${i}"><span class="fc-n">${i + 1}</span><span>${f}</span></li>`).join('')}</ol><div class="bp-foot">${icon('check', 14)} Candidates updated at every stage</div></div>`,
+  }) + `
+  <section class="section"><div class="wrap"><div class="sec-head reveal">${eyebrow('Who it’s for')}<h2>For anyone who <span class="grad">hires regularly.</span></h2></div>
+    <div class="who-grid">${R2.who.map(([ic, t, d], i) => `<div class="who reveal" data-spot style="--d:${i * 70}ms"><span class="who-ico">${icon(ic, 24)}</span><h3>${t}</h3><p>${d}</p></div>`).join('')}</div></div></section>
+  <section class="section"><div class="wrap split"><div class="split-intro reveal">${eyebrow('Sound familiar?')}<h2>Hiring shouldn’t <span class="grad">feel like admin.</span></h2></div>
+    <ul class="pain-list pain-2 reveal">${R2.pains.map((p) => `<li data-spot>${icon('bolt', 16)}<span>${esc(p)}</span></li>`).join('')}</ul></div></section>
+  <section class="section crm-sec" id="ats"><div class="wrap">
+    <div class="sec-head reveal">${eyebrow('Live demo')}<h2>Move a candidate — <span class="grad">see what they see.</span></h2><p class="lede-sm">Click a candidate to move them on. The automation log shows what the system does; the phone shows the message the candidate receives at each step.</p></div>
+    ${crmDemo({ title: 'vacancies.pipeline', stages: R2.stages, leads: R2.leads, newLead: R2.newLead, flow: ['Application received from careers site', 'Instant confirmation sent to candidate'], candidate: true, msgs: candMsgsATS, kind: 'candidate' })}
+  </div></section>
+  <section class="section"><div class="wrap"><div class="sec-head reveal">${eyebrow('Features')}<h2>Everything from vacancy <span class="grad">to first day.</span></h2></div>
+    <div class="inc-grid inc-4">${R2.features.map(([n, d], i) => `<div class="inc reveal" data-spot style="--d:${(i % 4) * 60}ms"><span class="inc-n">${String(i + 1).padStart(2, '0')}</span><h3>${esc(n)}</h3><p>${esc(d)}</p></div>`).join('')}</div></div></section>
+  <section class="section"><div class="wrap"><div class="sec-head reveal">${eyebrow('Candidate experience')}<h2>Designed for <span class="grad">the people applying.</span></h2><p class="lede-sm">Every extra click loses good applicants. <a class="link" href="/guides/applicant-tracking-system-guide">See the research ${icon('arrow', 14)}</a></p></div>
+    <div class="why-grid">${R2.cx.map(([t, d], i) => `<div class="why reveal" data-spot style="--d:${(i % 3) * 60}ms"><span class="why-ico">${icon(['bolt', 'key', 'chat', 'calendar', 'user', 'heart'][i], 22)}</span><h3>${t}</h3><p>${d}</p></div>`).join('')}</div></div></section>
+  <section class="section"><div class="wrap split"><div class="split-intro reveal">${eyebrow('Hiring managers')}<h2>Less chasing, <span class="grad">faster decisions.</span></h2></div>
+    <div class="reveal"><div class="benefits col">${R2.hm.map((b) => `<span>${icon('check', 16)}${b}</span>`).join('')}</div>
+    <h3 class="sub-h">Data protection built in</h3><p class="muted">Consent, access controls, retention periods and deletion schedules are designed in from day one, in line with UK GDPR and the ICO’s recruitment guidance. For agencies, consent-before-submission and record-keeping under the Conduct Regulations are built into the workflow.</p></div></div></section>
+  <section class="section"><div class="wrap"><div class="sec-head reveal">${eyebrow('How we build it')}<h2>The right platform <span class="grad">for you.</span></h2></div>
+    <div class="pkg-grid">${R2.platforms.map(([t, d], i) => `<div class="pkg reveal${i === 0 ? ' pkg-feat' : ''}" data-spot style="--d:${i * 80}ms"><span class="pill${i === 0 ? ' pill-cy' : ''}">${['Most popular', 'Full control', 'Fastest start'][i]}</span><h3>${t}</h3><p class="pkg-blurb">${d}</p></div>`).join('')}</div></div></section>
+  <section class="section process-sec"><div class="wrap split"><div class="split-intro reveal sticky">${eyebrow('Process')}<h2>From whiteboard <span class="grad">to live system.</span></h2></div>${stepsList(R2.process)}</div></section>
+  <section class="section"><div class="wrap"><div class="sec-head reveal">${eyebrow('Free guides')}<h2>Learn more about <span class="grad">recruitment tech.</span></h2></div><div class="guide-grid">${guides.filter((x) => ['applicant-tracking-system-guide', 'recruitment-agency-crm-vs-ats', 'what-is-a-crm-for-consultants'].includes(x.id)).map(guideCard).join('')}</div></div></section>
+  ${faqBlock(R2.faqs)}${ctaBand('Let’s map your <span class="grad">hiring pipeline.</span>')}`;
 }

@@ -2,6 +2,7 @@ import { site, services, servicePath, retailPath, towns, townPath, projects, pro
 import { icon } from './icons.mjs';
 import { audiences, audiencePath, audienceHub } from './audiences.mjs';
 import { guides, guidePath } from './guides.mjs';
+import { consultants, consultantPath, consultantHub, recruitment } from './consultants.mjs';
 
 export const esc = (s = '') =>
   String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -29,8 +30,8 @@ export function orgSchema() {
       { '@type': 'Country', name: 'United Kingdom' },
     ],
     sameAs: [site.instagram, site.facebook],
-    audience: audiences.map((a) => ({ '@type': 'BusinessAudience', name: a.name })),
-    knowsAbout: ['Portfolio websites', 'Electronic press kits', 'Online booking systems', 'Website development', 'E-commerce', 'Point of sale systems', 'Inventory management', 'CRM', 'Workflow automation', 'AI integration', 'Technical SEO', 'Live streaming systems'],
+    audience: [...audiences, ...consultants].map((a) => ({ '@type': 'BusinessAudience', name: a.name })),
+    knowsAbout: ['CRM systems', 'Applicant tracking systems', 'Recruitment systems', 'Portfolio websites', 'Electronic press kits', 'Online booking systems', 'Website development', 'E-commerce', 'Point of sale systems', 'Inventory management', 'CRM', 'Workflow automation', 'AI integration', 'Technical SEO', 'Live streaming systems'],
     hasOfferCatalog: {
       '@type': 'OfferCatalog',
       name: 'Business technology services',
@@ -74,16 +75,18 @@ function header(path) {
       <div class="has-mega">
         <a href="/services"${cur('/services')} class="nav-link">Services <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
         <div class="mega" role="group" aria-label="Services">
-          <div class="mega-grid">${mega}</div>
+          <div class="mega-grid">${mega}<a class="mega-item" href="${recruitment.path}"><span class="mega-ico">${icon('building', 20)}</span><span><b>Recruitment systems</b><small>Bespoke applicant tracking & hiring pipelines.</small></span></a></div>
           <a class="mega-feature" href="${retailPath}"><span class="pill">Industry</span><b>Retail & grocery systems</b><small>POS, stock control & click-and-collect — try the live till demo.</small><span class="mega-go">Explore ${icon('arrow', 16)}</span></a>
         </div>
       </div>
       <div class="has-mega">
-        <a href="${audienceHub.path}"${cur('/websites-for')} class="nav-link">Who we help <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+        <a href="${audienceHub.path}"${cur('/websites-for') || cur('/consultants')} class="nav-link">Who we help <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
         <div class="mega mega-aud" role="group" aria-label="Who we help">
-          <div class="mega-grid mega-2">${audiences.map((a) => `<a class="mega-item" href="${audiencePath(a)}"><span class="mega-ico">${icon(a.icon, 20)}</span><span><b>${esc(a.name)}</b><small>${esc(a.tagline)}</small></span></a>`).join('')}
-          <a class="mega-item" href="${retailPath}"><span class="mega-ico">${icon('cart', 20)}</span><span><b>Shops & retailers</b><small>POS, stock & click-and-collect</small></span></a></div>
-          <a class="mega-feature" href="/packages"><span class="pill">Packages</span><b>Fixed quotes, no lock-in</b><small>Launch, Professional & Growth packages for freelancers and small businesses.</small><span class="mega-go">See packages ${icon('arrow', 16)}</span></a>
+          <div class="mega-cols">
+            <div class="mega-col"><h3>Freelancers & creatives <a href="${audienceHub.path}">All</a></h3><ul>${audiences.map((a) => `<li><a href="${audiencePath(a)}">${icon(a.icon, 16)}${esc(a.name)}</a></li>`).join('')}<li><a href="${retailPath}">${icon('cart', 16)}Shops & retailers</a></li></ul></div>
+            <div class="mega-col"><h3>Consultants & advisers <a href="${consultantHub.path}">All</a></h3><ul>${consultants.map((c) => `<li><a href="${consultantPath(c)}">${icon(c.icon, 16)}${esc(c.short)}</a></li>`).join('')}</ul></div>
+          </div>
+          <a class="mega-feature" href="${recruitment.path}"><span class="pill">New</span><b>Recruitment systems</b><small>Bespoke applicant tracking built around your hiring pipeline — try the live demo.</small><span class="mega-go">Explore ${icon('arrow', 16)}</span></a>
         </div>
       </div>
       <a class="nav-link" href="/case-studies"${cur('/case-studies')}>Work</a>
@@ -105,6 +108,9 @@ function header(path) {
     <a href="${retailPath}">${icon('cart', 20)}Retail & grocery</a>
     <p class="mm-label">Who we help</p>
     ${audiences.map((a) => `<a href="${audiencePath(a)}">${icon(a.icon, 20)}${esc(a.name)}</a>`).join('')}
+    <p class="mm-label">Consultants & advisers</p>
+    ${consultants.map((c) => `<a href="${consultantPath(c)}">${icon(c.icon, 20)}${esc(c.name)}</a>`).join('')}
+    <a href="${recruitment.path}">${icon('building', 20)}Recruitment systems</a>
     <a href="/packages">${icon('tag', 20)}Packages</a>
     <p class="mm-label">Company</p>
     <a href="/case-studies">${icon('star', 20)}Our work</a>
@@ -139,6 +145,9 @@ export function searchIndex() {
     ['Retail & grocery POS', retailPath, 'Industry'],
     ['Who we help — freelancers', audienceHub.path, 'Page'],
     ...audiences.map((a) => ['Websites for ' + a.name.toLowerCase(), audiencePath(a), 'Who we help']),
+    ['Consultants & advisers — website + CRM', consultantHub.path, 'Page'],
+    ...consultants.map((c) => ['Website & CRM for ' + c.name.toLowerCase(), consultantPath(c), 'Consultants']),
+    ['Recruitment systems / ATS', recruitment.path, 'Service'],
     ['Packages & pricing', '/packages', 'Page'],
     ['All guides', '/guides', 'Guides'],
     ...guides.map((g) => [g.title, guidePath(g), 'Guide']),
@@ -178,7 +187,7 @@ function footer() {
       </div>
       <div class="foot-cols">
         <div><h2>Services</h2><ul>${services.map((s) => `<li><a href="${servicePath(s)}">${esc(s.name)}</a></li>`).join('')}<li><a href="${retailPath}">Retail & grocery</a></li></ul></div>
-        <div><h2>Who we help</h2><ul>${audiences.map((a) => `<li><a href="${audiencePath(a)}">${esc(a.short)}</a></li>`).join('')}<li><a href="${audienceHub.path}">All freelancers</a></li></ul></div>
+        <div><h2>Who we help</h2><ul><li><a href="${audienceHub.path}">Freelancers</a></li><li><a href="${consultantHub.path}">Consultants & advisers</a></li><li><a href="/consultants/mortgage-advisers">Mortgage advisers</a></li><li><a href="/consultants/recruitment-consultants">Recruitment consultants</a></li><li><a href="/websites-for/photographers">Photographers</a></li><li><a href="/websites-for/tradespeople">Tradespeople</a></li><li><a href="${recruitment.path}">Recruitment systems</a></li></ul></div>
         <div><h2>Company</h2><ul><li><a href="/about-us">About</a></li><li><a href="/case-studies">Case studies</a></li><li><a href="/packages">Packages</a></li><li><a href="/guides">Guides</a></li><li><a href="/contact">Contact</a></li></ul></div>
         <div><h2>Areas</h2><ul><li><a href="/south-yorkshire">South Yorkshire</a></li>${towns.map((t) => `<li><a href="${townPath(t)}">${t.name}</a></li>`).join('')}<li><span class="muted">& across the UK</span></li></ul></div>
       </div>
