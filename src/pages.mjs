@@ -20,22 +20,24 @@ function serviceCard(s, i) {
 }
 
 function mock(p, big = false) {
-  // Stylised, original browser illustration of each project (no third-party screenshots).
-  const theme = p.id === 'meddoccall' ? 'mock-med' : 'mock-heb';
-  const inner = p.id === 'meddoccall'
-    ? `<div class="m-nav"><b>MedDocCall</b><i></i><i></i><i></i><em>Book a call</em></div>
-       <div class="m-hero"><div><span class="m-tag">UK ⇄ India</span><strong>Specialist care,<br>made simple.</strong><span class="m-line"></span><span class="m-line s"></span><em>Request a consultation</em></div><div class="m-img m-img-med"><span class="m-pulse"></span></div></div>
-       <div class="m-cards"><span>${icon('user', 16)}Specialists</span><span>${icon('calendar', 16)}Appointments</span><span>${icon('shield', 16)}Trusted</span></div>`
-    : `<div class="m-nav"><b>Hebron</b><i></i><i></i><i></i><em>Watch live</em></div>
-       <div class="m-hero"><div><span class="m-tag m-live">● LIVE Sunday 11:00</span><strong>Welcome<br>home.</strong><span class="m-line"></span><span class="m-line s"></span><em>Plan your visit</em></div><div class="m-img m-img-heb">${icon('play', 28)}</div></div>
-       <div class="m-cards"><span>${icon('calendar', 16)}Services</span><span>${icon('play', 16)}Sermons</span><span>${icon('pin', 16)}Find us</span></div>`;
-  return `<div class="mock ${theme}${big ? ' mock-big' : ''}" role="img" aria-label="Illustration of the ${esc(p.name)} website">
-    <div class="mock-bar"><span></span><span></span><span></span><div class="mock-url">${esc(p.url.replace('https://', ''))}</div></div>
-    <div class="mock-body">${inner}</div></div>`;
+  // Real homepage screenshot in a glass browser frame, lit with the client's brand colours.
+  const host = p.url.replace('https://', '').replace(/\/$/, '');
+  const [c1, c2] = p.brand;
+  return `<figure class="shot${big ? ' shot-big' : ''}" data-tilt style="--b1:${c1};--b2:${c2}">
+    <div class="shot-glow" aria-hidden="true"></div>
+    <div class="shot-frame">
+      <div class="shot-bar"><span class="shot-dots"><i></i><i></i><i></i></span><span class="shot-url">${icon('lock', 12)}${esc(host)}</span><span class="shot-live"><i></i>Live</span></div>
+      <div class="shot-view">
+        <img src="/img/work-${p.shot}-1056.webp" srcset="/img/work-${p.shot}-640.webp 640w, /img/work-${p.shot}-1056.webp 1056w" sizes="${big ? '(max-width: 960px) 92vw, 560px' : '(max-width: 960px) 92vw, 540px'}" width="1056" height="624" alt="${esc(p.alt)}" loading="${big ? 'eager' : 'lazy'}" decoding="async">
+        <span class="shot-glare" aria-hidden="true"></span>
+      </div>
+    </div>
+    <figcaption class="shot-badge">${icon('check', 13)}${esc(p.badge)}</figcaption>
+  </figure>`;
 }
 
 function projectCard(p, i) {
-  return `<article class="proj reveal" style="--d:${i * 90}ms">
+  return `<article class="proj reveal" style="--d:${i * 90}ms;--b1:${p.brand[0]}">
     <a href="${projectPath(p)}" class="proj-link" aria-label="Read the ${esc(p.name)} case study"></a>
     <div class="proj-media">${mock(p)}</div>
     <div class="proj-body">
@@ -311,7 +313,7 @@ export function projectPage(p) {
   return `<section class="phero case-hero"><div class="phero-bg" aria-hidden="true"><div class="grid-bg"></div><div class="orb orb-1"></div><div class="orb orb-2"></div></div><div class="wrap">
     ${crumbs([['Case studies', '/case-studies'], [p.name]])}
     <div class="phero-grid"><div class="phero-copy">${eyebrow('Case study · ' + esc(p.sector))}<h1 class="h1">${esc(p.name)}</h1><p class="lede">${esc(p.description)}</p>
-      <div class="actions"><a class="btn btn-primary magnetic" href="/contact">Discuss a similar project ${arrow}</a><a class="btn btn-ghost" href="${p.url}" target="_blank" rel="noopener">Visit site ${icon('arrowUp', 16)}</a></div>
+      <div class="actions"><a class="btn btn-primary magnetic" href="/contact">Discuss a similar project ${arrow}</a><a class="btn btn-ghost" href="${p.url}" target="_blank" rel="noopener">Visit the live site ${icon('arrowUp', 16)}</a></div>
       <dl class="case-facts"><div><dt>Sector</dt><dd>${esc(p.sector)}</dd></div><div><dt>Location</dt><dd>${esc(p.location)}</dd></div><div><dt>Status</dt><dd>${esc(p.status)}</dd></div></dl></div>
       <div class="phero-aside">${mock(p, true)}</div></div></div></section>
   <section class="section"><div class="wrap split">
